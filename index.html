@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#091e3a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>数界纪元 · 高中数学全五册星海奇航 | 大师典藏版</title>
+  <link rel="stylesheet" href="css/style.css?v=8.2" />
+</head>
+<body class="hub-fullscreen login-locked">
+  <!-- 动态极光星海 + 景深悬崖 + 母子双星鲸背景画布 -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- 全屏电影级「欧拉号」星海登舰登录界面 -->
+  <section id="login-gate" class="login-gate" aria-label="数界纪元登舰登录界面">
+    <!-- 背景缓慢自转的欧拉数学星轨法阵 -->
+    <svg class="login-astrolabe" viewBox="-260 -260 520 520" aria-hidden="true">
+      <circle cx="0" cy="0" r="240" fill="none" stroke="rgba(125,211,252,0.16)" stroke-width="1.5" stroke-dasharray="8 10"/>
+      <circle cx="0" cy="0" r="196" fill="none" stroke="rgba(253,224,71,0.20)" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="152" fill="none" stroke="rgba(94,234,212,0.18)" stroke-width="1.2" stroke-dasharray="4 8"/>
+      <polygon points="0,-196 170,98 -170,98" fill="none" stroke="rgba(253,224,71,0.12)" stroke-width="1.2"/>
+      <polygon points="0,196 170,-98 -170,-98" fill="none" stroke="rgba(125,211,252,0.12)" stroke-width="1.2"/>
+    </svg>
+
+    <div class="login-shell">
+      <div class="login-hero">
+        <div class="login-ribbon">人教 A 版 · 高中数学全五册（18 章 41 关）星海奇航</div>
+        <div class="login-brand-row">
+          <span class="login-compass" id="login-compass"></span>
+          <h1 class="login-title">数界纪元</h1>
+        </div>
+        <p class="login-subtitle">MATH ODYSSEY · FIVE REALMS OF HIGH SCHOOL MATHEMATICS</p>
+      </div>
+
+      <div class="login-card">
+        <!-- 左栏：破框半身船长立绘展示与领航员选择 -->
+        <div class="login-pilot-pane">
+          <div class="login-pilot-tag" id="login-pilot-tag">林澈 · 星穹领航（全能指挥）</div>
+          <div class="login-bust-stage">
+            <div class="login-bust-figure" id="login-bust-preview"></div>
+            <div class="login-pedestal"></div>
+          </div>
+          <div class="login-av-label">选择你的登舰领航员形象</div>
+          <div class="login-avatar-strip" id="login-avatar-strip"></div>
+        </div>
+
+        <!-- 右栏：账号登录 / 多存档秒切 / 口令保护 -->
+        <div class="login-form-pane">
+          <div class="login-pane-head">
+            <h2>欧拉号 · 领航员登舰通行证</h2>
+            <small>闯关星数、星晶、SSR 数学家星魂与错题瓶均按账号独立保存</small>
+          </div>
+
+          <!-- 已有存档一键秒登槽 -->
+          <div id="login-saved-wrap" class="login-saved-wrap hidden">
+            <div class="login-saved-label">本机已登记领航员（点击一键选填或秒登）：</div>
+            <div class="login-saved-slots" id="login-saved-slots"></div>
+          </div>
+
+          <div class="login-fields">
+            <div class="login-field">
+              <label for="login-username">领航员代号 <span>*</span></label>
+              <div class="login-input-group">
+                <input type="text" id="login-username" maxlength="16" autocomplete="off" placeholder="输入昵称或姓名（如：欧拉舰长、小明）" />
+                <button type="button" id="btn-rand-name" class="rand-name-btn" title="随机生成一个酷炫的数学星海代号">随机代号</button>
+              </div>
+            </div>
+
+            <div class="login-field-row">
+              <div class="login-field">
+                <label for="login-clazz">班级 / 舰队 <small>(选填)</small></label>
+                <input type="text" id="login-clazz" maxlength="14" autocomplete="off" placeholder="如：高一(3)班" />
+              </div>
+              <div class="login-field">
+                <label for="login-pin">通行口令 <small>(选填·防误动)</small></label>
+                <input type="password" id="login-pin" maxlength="12" autocomplete="off" placeholder="留空则免密快捷登录" />
+              </div>
+            </div>
+          </div>
+
+          <div id="login-error-msg" class="login-error-msg hidden"></div>
+
+          <button type="button" id="btn-login-enter" class="login-enter-btn">
+            <i data-ico="play"></i><span>登舰启航 · 进入数界</span>
+          </button>
+
+          <div class="login-quick-bar">
+            <button type="button" id="btn-login-guest" class="login-link-btn">游客极速试玩</button>
+            <span class="login-dot">·</span>
+            <button type="button" id="btn-login-import" class="login-link-btn">导入离线存档 (.json)</button>
+            <span class="login-dot">·</span>
+            <button type="button" id="btn-login-teacher" class="login-link-btn teacher-direct">教师课堂直通 ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教师课堂全屏手写电子板书画布 -->
+  <canvas id="ink-canvas" class="ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- 大作级单行航海指挥顶栏（纯矢量SVG图标 · 零系统Emoji） -->
+  <header class="top-hud">
+    <div class="hud-left">
+      <button id="btn-home" class="brand-btn" title="返回全屏五岛星海地图">
+        <span class="brand-compass" id="brand-compass"></span>
+        <span class="brand-wordmark">数界纪元</span>
+      </button>
+
+      <button id="btn-profile" class="profile-pill" title="切换领航员档案、导出导入存档、查看本机排行榜">
+        <span id="hud-avatar-mini" class="avatar-mini"></span>
+        <strong id="hud-username">未登录</strong>
+        <span class="hud-divider"></span>
+        <span class="hud-res" title="星晶"><i data-ico="crystal"></i><b id="hud-crystals">300</b></span>
+        <span class="hud-res" title="总星数"><i data-ico="star"></i><b id="hud-stars">0</b><small>/<span id="hud-max-stars">123</span></small></span>
+        <span class="hidden"><b id="hud-xp">0</b><b id="hud-rank">见习领航员</b></span>
+      </button>
+      <input type="file" id="import-save-input" accept=".json" class="hidden" />
+    </div>
+
+    <nav class="main-nav" aria-label="主玩法导航">
+      <button id="nav-hub" class="nav-tab active" data-nav="view-hub"><i data-ico="map"></i><span>冒险星图</span></button>
+      <button id="nav-whale" class="nav-tab" data-nav="view-whale"><i data-ico="whale"></i><span>星鲸追光</span></button>
+      <button id="btn-endless" class="nav-tab" data-nav="view-endless"><i data-ico="arena"></i><span>极速竞技</span></button>
+      <button id="btn-codex" class="nav-tab"><i data-ico="book"></i><span>文化星典</span></button>
+      <button id="btn-formulas" class="nav-tab"><i data-ico="formula"></i><span>公式图鉴</span></button>
+      <button id="btn-mistakes" class="nav-tab"><i data-ico="bottle"></i><span>错题瓶</span><em id="mistake-badge" class="nav-badge hidden">0</em></button>
+    </nav>
+
+    <div class="hud-right">
+      <button id="btn-gacha" class="hud-gacha-pill" title="消耗星晶祈愿抽取 SSR 数学家星魂">
+        <i data-ico="gacha"></i><span>祈愿</span>
+      </button>
+      <button id="btn-teacher" class="hud-class-btn" title="课堂共探模式：全解锁 + 大屏字号 + 四队记分 + 电子板书">
+        <i data-ico="teacher"></i><span>课堂模式</span>
+      </button>
+      <button id="btn-sound" class="hud-circle-btn" title="切换音效"><i data-ico="sound"></i></button>
+      <button id="btn-fullscreen" class="hud-circle-btn" title="全屏沉浸模式"><i data-ico="full"></i></button>
+      <button id="btn-open-login" class="hud-circle-btn" title="切换账号 / 返回登舰登录界面"><i data-ico="lock"></i></button>
+    </div>
+  </header>
+
+  <!-- 主视口容器 -->
+  <main id="app-main" class="app-main">
+
+    <!-- 视图1：全屏五岛极光星海大地图 -->
+    <section id="view-hub" class="view active">
+      <div class="world-stage">
+        <div class="world-chart" id="world-chart">
+          <!-- 左上角高质感极简星海航行铭牌 -->
+          <div class="map-stats-card">
+            <div class="mini-ring-wrap">
+              <svg viewBox="0 0 120 120" class="progress-ring mini-ring">
+                <circle cx="60" cy="60" r="50" class="ring-bg"></circle>
+                <circle cx="60" cy="60" r="50" class="ring-fg" id="hub-ring-fg"></circle>
+              </svg>
+              <div class="ring-label mini-ring-label">
+                <strong id="hub-percent">0%</strong>
+              </div>
+            </div>
+            <div class="map-stats-info">
+              <div class="map-stats-title">人教 A 版 · 高中数学全五册</div>
+              <div class="map-stats-nums">
+                <span><i data-ico="helm"></i> 通关 <strong id="hub-cleared">0</strong>/<span id="hub-total-levels">41</span></span>
+                <span><i data-ico="book"></i> 星典 <strong id="hub-codex-count">0</strong>/<span id="hub-total-codex">18</span></span>
+                <span class="hidden" id="hub-highscore">0</span>
+              </div>
+              <div class="medals-dots-bar" id="hub-medals-bar" title="五大教材星岛点亮徽章"></div>
+            </div>
+          </div>
+
+          <!-- 发光 S 形虚线星海航线 -->
+          <svg class="route-svg" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="routeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#67e8f9"/>
+                <stop offset="30%" stop-color="#d8b4fe"/>
+                <stop offset="60%" stop-color="#fde047"/>
+                <stop offset="85%" stop-color="#fda4af"/>
+                <stop offset="100%" stop-color="#5eead4"/>
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M 168 372 C 245 304, 310 212, 408 208 C 505 204, 535 370, 624 378 C 715 386, 760 202, 845 196 C 930 190, 975 330, 1035 348"
+                  fill="none" stroke="rgba(6, 20, 46, 0.55)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 168 372 C 245 304, 310 212, 408 208 C 505 204, 535 370, 624 378 C 715 386, 760 202, 845 196 C 930 190, 975 330, 1035 348"
+                  fill="none" stroke="url(#routeGlow)" stroke-width="4.5" stroke-dasharray="12 13" stroke-linecap="round" filter="url(#softGlow)"/>
+          </svg>
+
+          <!-- 随波摇曳的「欧拉号」星海帆舰 -->
+          <div class="map-ship" id="map-ship" title="欧拉号星海帆舰：点击直达下一关"></div>
+
+          <!-- 5 座殿堂级多层绘本星岛 -->
+          <div class="islands-layer" id="islands-layer"></div>
+        </div>
+
+        <!-- 底部悬浮「欧拉号」舰桥任务坞（含 128px 破框半身船长立绘） -->
+        <footer class="command-dock" id="command-dock">
+          <div class="dock-bust" id="dock-avatar" title="点击切换领航员形象或管理存档"></div>
+          <div class="dock-mission">
+            <div class="dock-mission-top">
+              <span class="dock-badge" id="dock-mission-tag">必修第一册 · 第一章</span>
+              <span class="dock-soul-line" id="hero-soul-line">已赠 300 星晶 · 可召唤 SSR 欧拉/高斯助战</span>
+            </div>
+            <div class="dock-mission-title" id="dock-mission-title">点击任意星岛查阅远征手账，或直接扬帆出征</div>
+          </div>
+          <div class="dock-actions">
+            <button id="btn-hub-whale" class="whale-entry-btn" title="全新3D透视掌舵穿门动作模式，支持5位挑战码同桌PK！">
+              <span class="we-main">星鲸追光</span>
+              <small class="we-sub">3D掌舵穿门 ▶</small>
+            </button>
+            <button id="btn-hub-gacha" class="tactile-btn gacha-3d" title="星穹祈愿抽取SSR数学家">
+              <i data-ico="gacha"></i><span>祈愿SSR</span>
+            </button>
+            <button id="btn-hub-endless" class="hidden"></button>
+            <button id="btn-continue" class="tactile-btn gold-3d go-big">
+              <i data-ico="play"></i><span>扬帆出征</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 视图2：全新核心动作玩法《星鲸追光 · 3D透视星海掌舵》 -->
+    <section id="view-whale" class="view">
+      <div class="whale-shell">
+        <div class="whale-topbar">
+          <div class="whale-top-left">
+            <button class="back-btn" id="btn-whale-back">← 星海地图</button>
+            <div class="whale-sea-tabs" id="whale-sea-tabs">
+              <button class="sea-chip active" data-sea="0">必修一</button>
+              <button class="sea-chip" data-sea="1">必修二</button>
+              <button class="sea-chip" data-sea="2">选必一</button>
+              <button class="sea-chip" data-sea="3">选必二</button>
+              <button class="sea-chip" data-sea="4">选必三</button>
+            </div>
+          </div>
+          <div class="whale-top-mid">
+            <strong id="whale-sea-title">蓝雾海峡 · 航线码 #52841</strong>
+            <small id="whale-sea-sub">必修一 · 集合/不等式/函数</small>
+          </div>
+          <div class="whale-top-right">
+            <span class="whale-score-pill"><i data-ico="star"></i> <strong id="whale-score">0</strong> 分</span>
+            <button class="mini-tool-btn active" id="btn-whale-code">同桌挑战码 PK</button>
+          </div>
+        </div>
+
+        <div class="whale-scene">
+          <canvas id="whale-canvas"></canvas>
+          <div class="whale-task-card">
+            <div class="whale-wave-row">
+              <span id="whale-wave-txt">第 1 / 5 波水门</span>
+              <span class="whale-wave-dots" id="whale-wave-dots"></span>
+            </div>
+            <div class="whale-rule-main" id="whale-rule-main">穿交集水门：x ∈ A ∩ B</div>
+            <div class="whale-rule-sub" id="whale-rule-sub">准备启航...</div>
+            <div class="whale-prog-track"><div class="whale-prog-fill" id="whale-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="whale-pad">
+          <div class="whale-lanes-bar" id="whale-lanes-bar">
+            <button class="w-lane-btn" data-lane="-3">−3</button>
+            <button class="w-lane-btn" data-lane="-2">−2</button>
+            <button class="w-lane-btn" data-lane="-1">−1</button>
+            <button class="w-lane-btn chosen" data-lane="0">0</button>
+            <button class="w-lane-btn" data-lane="1">1</button>
+            <button class="w-lane-btn" data-lane="2">2</button>
+            <button class="w-lane-btn" data-lane="3">3</button>
+          </div>
+          <div class="whale-msg" id="whale-msg">按 ← → 方向键或点击数字切换航道，对准满足条件的水门，按空格键破浪冲刺！</div>
+          <div class="whale-controls">
+            <button class="tactile-btn cyan-3d" id="btn-whale-hint"><i data-ico="hint"></i><span>声呐线索</span></button>
+            <button class="secondary-cta" id="btn-whale-new">换一条航线</button>
+            <button class="tactile-btn gold-3d" id="btn-whale-dash"><i data-ico="bolt"></i><span>破浪冲刺 (Space)</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图3：章节关卡选择 -->
+    <section id="view-chapter" class="view">
+      <div class="chapter-header">
+        <button class="back-btn" id="btn-back-hub">← 返回星海地图</button>
+        <div class="chapter-title-wrap">
+          <span class="chapter-badge" id="chap-badge">第六章</span>
+          <h2 id="chap-name">矢量星港 · 平面向量及其应用</h2>
+          <p id="chap-subtitle">掌握大小与方向的语言，打通代数与几何的星际桥梁。</p>
+        </div>
+      </div>
+      <div class="levels-grid" id="levels-grid"></div>
+    </section>
+
+    <!-- 视图4：互动关卡与星际 BOSS 决战舞台 -->
+    <section id="view-play" class="view">
+      <div class="play-topbar">
+        <button class="back-btn" id="btn-back-chapter">← 返回星域</button>
+        <div class="play-meta">
+          <span class="play-chap-tag" id="play-chap-tag">第六章</span>
+          <h2 id="play-level-title">关卡标题</h2>
+        </div>
+        <div class="play-status">
+          <button class="mini-tool-btn active" id="btn-level-knowledge" title="随时查阅本章核心公式与破题心法"><i data-ico="book"></i> 本章知识卡</button>
+          <div class="hearts" id="play-hearts" title="星舰护盾">♥♥♥</div>
+          <div class="combo-pill" id="play-combo">连击 ×0</div>
+          <div class="step-pill" id="play-step">任务 1 / 3</div>
+        </div>
+      </div>
+
+      <!-- 教师课堂共探控制台（开启课堂模式时自动显示：倒计时 + 手写板书 + 四战队实时记分牌） -->
+      <div class="teacher-toolbar hidden" id="teacher-toolbar">
+        <div class="teacher-tools-left">
+          <button class="mini-tool-btn active" id="btn-class-timer"><i data-ico="clock"></i> <span id="class-timer-txt">开始 45s</span></button>
+          <button class="mini-tool-btn" id="btn-class-pen"><i data-ico="pen"></i> <span id="class-pen-txt">板书批注</span></button>
+          <button class="mini-tool-btn" id="btn-class-clear">清屏</button>
+        </div>
+        <div class="class-teams-bar" id="class-teams-bar"></div>
+      </div>
+
+      <!-- 纯矢量星际机甲 BOSS 血条与欧拉终结技充能条 -->
+      <div class="boss-bar-wrap" id="boss-bar-wrap">
+        <div class="boss-left">
+          <div class="boss-ico" id="boss-ico"></div>
+          <div class="boss-info">
+            <div class="boss-name-row">
+              <strong id="boss-name">星际守卫</strong>
+              <span class="boss-title" id="boss-title">领主</span>
+              <span class="boss-hp-text" id="boss-hp-text">HP 100%</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-fill" id="boss-hp-fill" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ult-box" id="ult-box">
+          <div class="ult-label"><i data-ico="bolt"></i> 欧拉终结技 <strong id="ult-pct">0%</strong></div>
+          <div class="ult-track"><div class="ult-fill" id="ult-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 领航员剧情/提示气泡 -->
+      <div class="story-bar" id="story-bar">
+        <div class="avatar-badge" id="story-avatar-badge"></div>
+        <div class="story-content">
+          <div class="story-speaker">欧拉号领航通讯</div>
+          <div class="story-text" id="story-text">准备就绪，开始解析数学法则！</div>
+        </div>
+        <button id="btn-hint" class="hint-btn"><i data-ico="hint"></i> 提示锦囊</button>
+      </div>
+
+      <!-- 左右分栏：左侧互动可视化实验舱 + 右侧任务控制与答题区 -->
+      <div class="play-workspace">
+        <div class="stage-panel">
+          <div class="stage-toolbar">
+            <span class="stage-label" id="stage-label">交互实验舱</span>
+            <div class="stage-tools" id="stage-tools"></div>
+          </div>
+          <div class="canvas-wrapper" id="canvas-wrapper">
+            <canvas id="game-canvas" width="680" height="440"></canvas>
+            <div class="canvas-overlay" id="canvas-overlay"></div>
+          </div>
+          <div class="stage-readout" id="stage-readout"></div>
+        </div>
+
+        <div class="control-panel" id="control-panel">
+          <div class="mission-box">
+            <div class="mission-tag" id="mission-tag">实验任务</div>
+            <div class="mission-question" id="mission-question">任务说明加载中...</div>
+          </div>
+
+          <div class="interaction-area" id="interaction-area"></div>
+
+          <div class="feedback-box hidden" id="feedback-box">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div class="feedback-body" id="feedback-body"></div>
+          </div>
+
+          <div class="action-bar">
+            <button id="btn-submit" class="tactile-btn gold-3d full-btn">发射验证 (Enter)</button>
+            <button id="btn-next" class="tactile-btn gold-3d full-btn hidden">继续追击 (Enter) →</button>
+          </div>
+
+          <!-- 底部航程节点轨迹灯 + 键盘流提示 -->
+          <div class="play-trail-wrap">
+            <div class="play-trail" id="play-trail"></div>
+            <small class="kbd-tip">快捷键：数字 1~4 选答案 · Enter 确认/下一题</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图5：极速星海竞技场 -->
+    <section id="view-endless" class="view">
+      <div class="endless-header">
+        <button class="back-btn" id="btn-endless-back">← 返回星海地图</button>
+        <h2>极速星海竞技场（全五册 18 章限时冲榜）</h2>
+        <div class="endless-hud">
+          <span class="e-pill timer-pill"><i data-ico="clock"></i> <strong id="endless-timer">60</strong>s</span>
+          <span class="e-pill score-pill"><i data-ico="star"></i> <strong id="endless-score">0</strong> 分</span>
+          <span class="e-pill combo-pill"><i data-ico="bolt"></i> 连击 ×<strong id="endless-combo">0</strong></span>
+        </div>
+      </div>
+
+      <div id="endless-intro" class="endless-card">
+        <h3>准备好接受高中数学全五册速度考验了吗？</h3>
+        <p>任选单册或全五册综合，60 秒迎战动态生成变式题（支持数字键 1~4 秒选）！</p>
+        <div class="arena-filter-bar" id="arena-filter-bar">
+          <button class="filter-chip active" data-book="all">全五册综合</button>
+          <button class="filter-chip" data-book="b1">必修一</button>
+          <button class="filter-chip" data-book="b2">必修二</button>
+          <button class="filter-chip" data-book="xb1">选必一</button>
+          <button class="filter-chip" data-book="xb2">选必二</button>
+          <button class="filter-chip" data-book="xb3">选必三</button>
+        </div>
+        <ul class="rules-list">
+          <li>答对基础 +100 分，连击越高倍率越高，且奖励 +2 秒航行时间；</li>
+          <li>答错中断连击并扣 3 秒，错题自动收入「错题瓶」供复盘；</li>
+          <li>当前本机最高纪录：<strong id="endless-best-preview">0</strong> 分</li>
+        </ul>
+        <button id="btn-start-endless" class="tactile-btn gold-3d">开始 60 秒极速挑战</button>
+      </div>
+
+      <div id="endless-arena" class="endless-card hidden">
+        <div class="arena-meta">
+          <span id="arena-chap-tag" class="play-chap-tag">第六章</span>
+          <span id="arena-q-index">第 1 题</span>
+        </div>
+        <div id="arena-question" class="arena-question"></div>
+        <div id="arena-options" class="arena-options"></div>
+        <div id="arena-feedback" class="arena-feedback"></div>
+      </div>
+
+      <div id="endless-result" class="endless-card hidden">
+        <h3>极速竞技结算</h3>
+        <div class="result-big-score" id="endless-final-score">0</div>
+        <div class="result-stats" id="endless-final-stats"></div>
+        <div class="hero-actions" style="justify-content:center;margin-top:20px;">
+          <button id="btn-retry-endless" class="tactile-btn gold-3d">再来一局</button>
+          <button id="btn-endless-home" class="secondary-cta">返回星海地图</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 通用弹窗 -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">标题</h3>
+        <button id="btn-modal-close" class="modal-close" title="关闭 (Esc)">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/audio.js?v=8.0"></script>
+  <script src="js/rpg.js?v=8.0"></script>
+  <script src="js/worldart.js?v=8.0"></script>
+  <script src="js/whalerun.js?v=8.0"></script>
+  <script src="js/data_b1.js?v=8.0"></script>
+  <script src="js/data_xb1.js?v=8.0"></script>
+  <script src="js/data_xb2.js?v=8.0"></script>
+  <script src="js/data_xb3.js?v=8.0"></script>
+  <script src="js/data.js?v=8.0"></script>
+  <script src="js/engines.js?v=8.0"></script>
+  <script src="js/app.js?v=8.2"></script>
+</body>
+</html>

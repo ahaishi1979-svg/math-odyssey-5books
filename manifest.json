@@ -1,0 +1,10 @@
+{
+  "name": "数界纪元 · 高中数学全五册星海远征",
+  "short_name": "数界纪元",
+  "description": "人教A版高中数学全五册交互式星穹RPG冒险游戏，支持多用户存档、3D立体几何、星穹抽卡与60秒无尽竞技场。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#0f1b38",
+  "orientation": "any"
+}
