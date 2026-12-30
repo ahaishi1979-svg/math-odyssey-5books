@@ -2598,3 +2598,407 @@ body.login-locked .app-main {
   .login-field-row { grid-template-columns: 1fr; gap: 8px; }
   .login-title { font-size: 2rem; }
 }
+
+/* =========================================================
+   v9.0 明朗清透「晨曦海蓝 × 暖象牙纸感」极简高级绘本主题
+   彻底告别闷黑深蓝与粗黑简笔画：1px 发丝边 + 轻盈弥散投影 + 清透呼吸感
+   ========================================================= */
+:root {
+  --bg-deep: #d9f3f7;
+  --bg-card: rgba(255, 253, 248, 0.94);
+  --bg-card-solid: #fffdf8;
+  --border-glass: rgba(14, 116, 144, 0.16);
+  --border-bright: rgba(14, 165, 233, 0.42);
+  --text-main: #10324f;
+  --text-sub: #476b85;
+  --accent-cyan: #0284c7;
+  --accent-gold: #d97706;
+  --accent-green: #059669;
+  --shadow: 0 12px 32px rgba(14, 78, 116, 0.12);
+}
+
+html, body {
+  background: linear-gradient(180deg, #74cde8 0%, #c8f1f3 40%, #39b8d6 100%);
+  color: #10324f;
+}
+
+/* 1. 顶部极简象牙白毛玻璃导航栏 */
+.top-hud {
+  background: rgba(255, 253, 248, 0.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(14, 116, 144, 0.16);
+  box-shadow: 0 4px 20px rgba(12, 74, 110, 0.08);
+}
+.brand-wordmark {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+.profile-pill {
+  background: rgba(240, 250, 252, 0.92);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  color: #10324f;
+  box-shadow: 0 2px 8px rgba(14, 116, 144, 0.06);
+}
+.profile-pill:hover { background: #ffffff; border-color: #0284c7; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.14); }
+.profile-pill strong { color: #0c4a6e; }
+.hud-res { color: #33556e; }
+.hud-res b { color: #b45309; }
+
+.nav-tab { color: #3b5d75; font-weight: 700; }
+.nav-tab:hover { color: #0369a1; background: rgba(14, 165, 233, 0.07); }
+.nav-tab.active {
+  color: #0369a1;
+  background: linear-gradient(180deg, transparent, rgba(14, 165, 233, 0.09));
+}
+.nav-tab.active::after {
+  background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+  box-shadow: 0 -1px 6px rgba(245, 158, 11, 0.4);
+}
+
+.hud-gacha-pill {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+}
+.hud-class-btn {
+  background: rgba(240, 253, 250, 0.95);
+  border: 1px solid rgba(13, 148, 136, 0.4);
+  color: #0f766e;
+}
+.hud-class-btn:hover, .hud-class-btn.active {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+}
+.hud-circle-btn {
+  background: rgba(240, 249, 255, 0.9);
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  color: #1e4b6b;
+}
+.hud-circle-btn:hover { background: #ffffff; color: #0284c7; }
+
+/* 2. 左上角极简统计铭牌（象牙毛玻璃） */
+.map-stats-card {
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(12, 74, 110, 0.14);
+}
+.ring-bg { stroke: rgba(14, 116, 144, 0.14); }
+.ring-fg { stroke: #0d9488; }
+.mini-ring-label strong { color: #0f766e; }
+.map-stats-title { color: #10324f; }
+.map-stats-nums { color: #476b85; }
+.map-stats-nums strong { color: #b45309; }
+.medal-gem {
+  background: rgba(224, 242, 254, 0.75);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  color: #3b5d75;
+}
+.medal-gem.earned {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #451a03;
+  border-color: transparent;
+}
+
+/* 3. 五座浮岛与象牙金发丝铭牌（无粗黑框！） */
+.island-art {
+  filter: drop-shadow(0 12px 20px rgba(12, 74, 110, 0.22));
+}
+.island-node:hover .island-art {
+  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.88)) drop-shadow(0 16px 24px rgba(12, 74, 110, 0.24));
+}
+.island-sign {
+  background: rgba(255, 253, 248, 0.95);
+  border: 1.5px solid rgba(14, 116, 144, 0.24);
+  box-shadow: 0 6px 18px rgba(12, 74, 110, 0.18), inset 0 1px 0 #ffffff;
+  color: #10324f;
+}
+.island-node.is-current .island-sign {
+  background: linear-gradient(180deg, #fffdf4 0%, #fef3c7 100%);
+  border-color: #f59e0b;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3), inset 0 1px 0 #ffffff;
+}
+.island-node.is-done .island-sign {
+  background: linear-gradient(180deg, #f0fdf4 0%, #d1fae5 100%);
+  border-color: #10b981;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+}
+.isle-num { background: #0284c7; color: #ffffff; }
+.island-node.is-current .isle-num { background: #ea580c; }
+.island-node.is-done .isle-num { background: #059669; }
+.isle-name { color: #10324f; }
+.isle-sub { color: #52738c; }
+.isle-dots {
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  box-shadow: 0 3px 10px rgba(12, 74, 110, 0.1);
+}
+.isle-dot { background: rgba(14, 116, 144, 0.22); }
+.isle-dot.lit { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.65); }
+
+/* 4. 底部悬浮「欧拉号」象牙白毛玻璃任务坞 */
+.command-dock {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 36px rgba(12, 74, 110, 0.22), inset 0 1px 0 #ffffff;
+  color: #10324f;
+}
+.dock-badge {
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  color: #0369a1;
+}
+.dock-soul-line { color: #b45309; }
+.dock-mission-title { color: #10324f; }
+
+.whale-entry-btn {
+  background: linear-gradient(120deg, #0284c7, #0d9488);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+}
+.we-sub { color: #e0f2fe; }
+.tactile-btn { border: none; font-weight: 800; }
+.gold-3d {
+  background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.gacha-3d {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.cyan-3d {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
+}
+
+/* 5. 明朗晨曦海湾全屏登舰登录界面 */
+body.login-locked .top-hud,
+body.login-locked .app-main {
+  filter: blur(4px) brightness(0.96);
+}
+.login-gate {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 252, 242, 0.35), rgba(210, 244, 248, 0.62) 65%, rgba(30, 140, 190, 0.45) 100%);
+  backdrop-filter: blur(5px);
+}
+.login-ribbon {
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  color: #0369a1;
+  box-shadow: 0 4px 12px rgba(12, 74, 110, 0.08);
+}
+.login-title {
+  background: linear-gradient(180deg, #0c4a6e 15%, #0284c7 68%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(255, 255, 255, 0.85));
+}
+.login-subtitle { color: #1e4b6b; }
+.login-card {
+  background: rgba(255, 253, 248, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 56px rgba(12, 74, 110, 0.2);
+}
+.login-pilot-pane {
+  background: linear-gradient(180deg, rgba(224, 247, 250, 0.72), rgba(255, 250, 235, 0.78));
+  border-right: 1px solid rgba(14, 116, 144, 0.14);
+}
+.login-pilot-tag {
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  color: #0369a1;
+}
+.login-av-label { color: #476b85; }
+.login-av-btn {
+  background: #ffffff;
+  border: 1.5px solid rgba(14, 116, 144, 0.18);
+}
+.login-av-btn.active {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+}
+.login-av-btn span { color: #10324f; }
+.login-pane-head h2 { color: #10324f; }
+.login-pane-head small { color: #52738c; }
+.login-saved-wrap {
+  background: rgba(240, 249, 255, 0.85);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+}
+.login-saved-label { color: #0369a1; }
+.saved-slot-chip {
+  background: #ffffff;
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  color: #10324f;
+}
+.saved-slot-chip:hover, .saved-slot-chip.selected {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #10324f;
+}
+.saved-slot-stars { color: #d97706; }
+.login-field label { color: #1e4b6b; }
+.login-field input {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+}
+.login-field input:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); }
+.rand-name-btn {
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1;
+}
+.rand-name-btn:hover { background: #0284c7; color: #ffffff; }
+.login-enter-btn {
+  border: none;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.32);
+}
+.login-link-btn { color: #476b85; }
+.login-link-btn:hover { color: #0284c7; }
+.login-link-btn.teacher-direct { color: #0f766e; }
+
+/* 6. 护眼暖象牙纸感弹窗、关卡舞台、章节列表与《星鲸追光》白昼控制台 */
+.modal-backdrop { background: rgba(12, 52, 82, 0.45); backdrop-filter: blur(6px); }
+.modal-box {
+  background: #fffdf8;
+  border: 1.5px solid rgba(14, 116, 144, 0.22);
+  color: #10324f;
+  box-shadow: 0 24px 60px rgba(12, 52, 82, 0.26);
+}
+.modal-header { border-bottom: 1px solid rgba(14, 116, 144, 0.14); background: linear-gradient(90deg, #f0f9ff, #fffdf8); }
+.modal-header h3 { color: #10324f; }
+.modal-close { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.modal-footer { border-top: 1px solid rgba(14, 116, 144, 0.12); background: #f8fafc; }
+
+.book-modal-banner {
+  background: linear-gradient(135deg, #e0f7fa, #f0f9ff 60%, #fffbeb);
+  border: 1px solid rgba(14, 165, 233, 0.24);
+}
+.book-modal-info h4 { color: #0c4a6e; }
+.book-modal-info p { color: #3b5d75; }
+.book-prog-track { background: rgba(14, 116, 144, 0.14); border: none; }
+.book-prog-text { color: #b45309; }
+.book-chap-block { background: #f8fcfd; border: 1px solid #d5ebf0; }
+.book-chap-title { color: #10324f; }
+.book-chap-title small { color: #0284c7; }
+.book-lv-chip {
+  background: #ffffff;
+  border: 1px solid #cbe4eb;
+  color: #10324f;
+}
+.book-lv-chip:hover:not(.locked) { border-color: #0284c7; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.14); }
+.book-lv-chip.cleared { background: #f0fdf4; border-color: #6ee7b7; }
+.book-lv-code { color: #0284c7; }
+.book-lv-stars { color: #d97706; }
+
+/* 章节与关卡战斗页（清透象牙纸面，久看不累） */
+.chapter-header, .play-topbar, .endless-header, .story-bar, .stage-panel, .control-panel, .level-card, .endless-card {
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  color: #10324f;
+  box-shadow: 0 8px 24px rgba(12, 74, 110, 0.1);
+}
+.back-btn, .secondary-cta, .mini-tool-btn, .hint-btn, .filter-chip {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+}
+.back-btn:hover, .secondary-cta:hover, .mini-tool-btn:hover, .mini-tool-btn.active, .filter-chip.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+.play-meta h2, .chapter-title-wrap h2, .level-card h3, .mission-question, .arena-question { color: #10324f; }
+.chapter-title-wrap p, .level-desc, .story-text, .stage-readout, .rules-list { color: #3b5d75; }
+.story-speaker { color: #0284c7; }
+.boss-bar-wrap {
+  background: linear-gradient(90deg, #fff7ed, #f0f9ff);
+  border: 1px solid #fed7aa;
+}
+.boss-ico { background: #ffffff; border: 1px solid #fed7aa; }
+.boss-name-row strong { color: #9a3412; }
+.boss-title { background: #ffedd5; color: #c2410c; }
+.boss-hp-text { color: #c2410c; }
+.boss-hp-track, .ult-track { background: #e2e8f0; border: none; }
+.ult-label { color: #0369a1; }
+
+.option-btn {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #10324f;
+}
+.option-btn:hover { border-color: #0284c7; background: #f0f9ff; }
+.option-btn.selected { border-color: #0284c7; background: #e0f2fe; }
+.option-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+.option-btn.wrong { border-color: #f43f5e; background: #fff1f2; color: #9f1239; }
+.opt-letter { background: #e0f2fe; color: #0369a1; }
+
+.formula-card, .codex-item, .mistake-card, .profile-item {
+  background: #f8fcfd;
+  border: 1px solid #d5ebf0;
+  color: #10324f;
+}
+.formula-name, .codex-item h4, .profile-info h4 { color: #0c4a6e; }
+.formula-expr { color: #0f766e; }
+.codex-item p, .profile-info p { color: #476b85; }
+.leaderboard-table th { background: #e0f2fe; color: #0c4a6e; }
+.leaderboard-table td { color: #10324f; border-bottom: 1px solid #e2e8f0; }
+
+/* 《星鲸追光》白昼清透控制台 */
+#view-whale.active { background: #2ca9cc; }
+.whale-topbar {
+  background: rgba(255, 253, 248, 0.92);
+  border-bottom: 1px solid rgba(14, 116, 144, 0.16);
+}
+.sea-chip { background: #f0f9ff; border: 1px solid #bae6fd; color: #0369a1; }
+.sea-chip.active { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border-color: transparent; }
+.whale-top-mid strong { color: #0c4a6e; }
+.whale-top-mid small { color: #476b85; }
+.whale-score-pill { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; }
+.whale-task-card {
+  background: rgba(255, 253, 248, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 28px rgba(12, 74, 110, 0.22);
+}
+.whale-wave-row { color: #0284c7; }
+.whale-rule-main { color: #10324f; }
+.whale-rule-sub { color: #b45309; }
+.whale-pad {
+  background: rgba(255, 253, 248, 0.94);
+  border-top: 1px solid rgba(14, 116, 144, 0.16);
+}
+.w-lane-btn {
+  background: #ffffff;
+  border: 1.5px solid #bae6fd;
+  color: #0c4a6e;
+}
+.w-lane-btn.chosen {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  border-color: #d97706;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #b45309;
+}
+.whale-msg { color: #3b5d75; }
+
+/* 原画资产自动无缝挂载样式 */
+.art-slot { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.art-slot img.hd-art {
+  width: 100%;
+  max-height: 205px;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+.book-modal-art img.hd-art { max-height: 148px; }
+.island-node .island-art .has-hd { padding-bottom: 10px; }
