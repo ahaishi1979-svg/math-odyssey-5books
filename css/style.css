@@ -3002,3 +3002,44 @@ body.login-locked .app-main {
 }
 .book-modal-art img.hd-art { max-height: 148px; }
 .island-node .island-art .has-hd { padding-bottom: 10px; }
+
+/* 制作者署名落款（登录封面 + 星海主图右上角） */
+.login-credit {
+  margin-top: 2px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.84);
+  border: 1px solid rgba(14, 165, 233, 0.24);
+  color: #1e4b6b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  box-shadow: 0 4px 14px rgba(12, 74, 110, 0.1);
+}
+.creator-badge {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  z-index: 16;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(12, 74, 110, 0.12);
+  backdrop-filter: blur(10px);
+  color: #10324f;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 780px) {
+  .creator-badge {
+    position: relative;
+    top: 0;
+    right: 0;
+    display: inline-block;
+    margin: 0 0 10px;
+  }
+}
