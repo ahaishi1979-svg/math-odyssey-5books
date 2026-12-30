@@ -3031,8 +3031,15 @@ body.login-locked .app-main {
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.5px;
-  pointer-events: none;
-  user-select: none;
+}
+.login-credit a,
+.creator-badge a {
+  color: #0284c7;
+  text-decoration: none;
+}
+.login-credit a:hover,
+.creator-badge a:hover {
+  text-decoration: underline;
 }
 @media (max-width: 780px) {
   .creator-badge {
