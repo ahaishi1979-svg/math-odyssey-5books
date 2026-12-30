@@ -221,7 +221,7 @@ const App = (() => {
           return `<button type="button" class="saved-slot-chip ${u.name === currentUser ? 'selected' : ''}" data-slot-user="${encodeURIComponent(u.name)}">
             <span class="saved-slot-av">${avObj.svg}</span>
             <strong>${u.locked ? '🔒 ' : ''}${u.name}</strong>
-            ${u.clazz ? `<small style="color:#99f6e4;">[${u.clazz}]</small>` : ''}
+            ${u.clazz ? `<small style="color:#0f766e;">[${u.clazz}]</small>` : ''}
             <span class="saved-slot-stars">★${u.stars}</span>
           </button>`;
         }).join('');
