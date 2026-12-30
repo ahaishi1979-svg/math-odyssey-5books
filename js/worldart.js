@@ -1,600 +1,466 @@
 /* =========================================================
-   数界纪元 v8.0 · 大师典藏版绘本美术与纯矢量视觉引擎 (WorldArt)
-   - 零系统 Emoji：22 枚统一美术风格的双色鎏金/青岚矢量 SVG 图标
-   - 5 座殿堂级多层绘本奇幻星岛（浪花浅滩 + 明暗双切面礁崖 + 生态林木 + 建筑奇观 + 迎风旗帜）
-   - 4 位主角 128px 破框半身船长立绘（船长帽 + 披风 + 望远镜/星盘）
-   - 动态矢量星际 BOSS 造型 + 景深悬崖母子双星鲸极光夜海画卷
+   数界纪元 v9.0 · 晨曦海蓝绘本典藏版美术引擎 (WorldArt)
+   - 明朗清透白天/晨曦水彩动态海面（天青渐变、丁达尔晨光、水彩白云、白鸥、远山薄雾、水彩蓝鲸）
+   - 彻底告别粗黑描边简笔画：无黑线柔和光影切面《纪念碑谷》×水彩绘本五岛
+   - 预留 assets/ 高清原画自动挂载槽位（放入 PNG 即可零改码自动替换）
    ========================================================= */
 
 const WorldArt = (() => {
-  // 1. 统一美术风格纯矢量 SVG 图标库（彻底告别廉价系统 Emoji）
+  let svgUid = 0;
   const ICONS = {
-    crystal: `<path d="M12 2L20 9L12 22L4 9Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2L16 9L12 22L8 9Z" fill="#bae6fd" opacity="0.65"/>`,
-    star: `<polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3" fill="#ffd15c" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/>`,
-    bolt: `<polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="#fde047" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/>`,
-    map: `<polygon points="2,6 8,3 16,6 22,3 22,18 16,21 8,18 2,21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="8" y1="3" x2="8" y2="18" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="6" x2="16" y2="21" stroke="currentColor" stroke-width="1.8"/>`,
-    whale: `<path d="M3 14C6 14 7 7 15 8C19 8.5 21 12 19 15C16.5 18 10 17 7 15.5L3 18L4.5 14Z" fill="#5eead4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16.5" cy="11.5" r="1.2" fill="#0f172a"/>`,
-    gacha: `<path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" fill="#fde047" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round"/><circle cx="19" cy="5" r="1.6" fill="#f472b6"/>`,
-    arena: `<path d="M12 2C16.5 4 19 8 19 13L15 17L12 15L9 17L5 13C5 8 7.5 4 12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="#ffd15c"/>`,
-    book: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V20H6.5A2.5 2.5 0 0 1 4 17.5V5.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="7.5" x2="16" y2="7.5" stroke="currentColor" stroke-width="1.8"/>`,
-    formula: `<polygon points="3,20 20,20 3,4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="8" y1="20" x2="8" y2="16" stroke="currentColor" stroke-width="1.6"/><line x1="13" y1="20" x2="13" y2="17" stroke="currentColor" stroke-width="1.6"/>`,
-    bottle: `<path d="M9 3H15V6L18 10V19A2 2 0 0 1 16 21H8A2 2 0 0 1 6 19V10L9 6V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 14.5C10.5 13 13.5 16 15.5 14.5" fill="none" stroke="#ffd15c" stroke-width="1.8" stroke-linecap="round"/>`,
-    teacher: `<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" stroke-width="2"/><path d="M7 11L10.5 8L13.5 10.5L17 7" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round"/>`,
-    sound: `<polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor"/><path d="M16.5 8.5A5 5 0 0 1 16.5 15.5M19 6A8.5 8.5 0 0 1 19 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-    mute: `<polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="15" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/><line x1="21" y1="9" x2="16" y2="15" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>`,
-    full: `<path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    crystal: `<path d="M12 2L20 9L12 22L4 9Z" fill="#0ea5e9" opacity="0.88"/><path d="M12 2L16 9L12 22L8 9Z" fill="#bae6fd" opacity="0.78"/>`,
+    star: `<polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3" fill="#f59e0b"/>`,
+    bolt: `<polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="#f59e0b"/>`,
+    map: `<polygon points="2,6 8,3 16,6 22,3 22,18 16,21 8,18 2,21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="8" y1="3" x2="8" y2="18" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="6" x2="16" y2="21" stroke="currentColor" stroke-width="1.6"/>`,
+    whale: `<path d="M3 14C6 14 7 7 15 8C19 8.5 21 12 19 15C16.5 18 10 17 7 15.5L3 18L4.5 14Z" fill="#0ea5e9" opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.2" cy="11.5" r="1.2" fill="currentColor"/>`,
+    gacha: `<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6Z" fill="currentColor"/><circle cx="19" cy="5" r="1.5" fill="#fbbf24"/>`,
+    arena: `<path d="M12 2C16.5 4 19 8 19 13L15 17L12 15L9 17L5 13C5 8 7.5 4 12 2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="#f59e0b"/>`,
+    book: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20V20H6.5A2.5 2.5 0 0 1 4 17.5V5.5Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" fill="none" stroke="currentColor" stroke-width="1.7"/><line x1="8" y1="7.5" x2="16" y2="7.5" stroke="currentColor" stroke-width="1.7"/>`,
+    formula: `<polygon points="3,20 20,20 3,4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="8" y1="20" x2="8" y2="16" stroke="currentColor" stroke-width="1.6"/><line x1="13" y1="20" x2="13" y2="17" stroke="currentColor" stroke-width="1.6"/>`,
+    bottle: `<path d="M9 3H15V6L18 10V19A2 2 0 0 1 16 21H8A2 2 0 0 1 6 19V10L9 6V3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 14.5C10.5 13 13.5 16 15.5 14.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round"/>`,
+    teacher: `<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" stroke-width="1.9"/><path d="M7 11L10.5 8L13.5 10.5L17 7" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round"/>`,
+    sound: `<polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor"/><path d="M16.5 8.5A5 5 0 0 1 16.5 15.5M19 6A8.5 8.5 0 0 1 19 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
+    mute: `<polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor"/><line x1="16" y1="9" x2="21" y2="15" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="9" x2="16" y2="15" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>`,
+    full: `<path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
     play: `<polygon points="6,4 20,12 6,20" fill="currentColor"/>`,
-    hint: `<path d="M9 18H15M10 21H14M12 3A6 6 0 0 0 8.5 13.9C9.1 14.5 9.5 15.2 9.5 16H14.5C14.5 15.2 14.9 14.5 15.5 13.9A6 6 0 0 0 12 3Z" fill="none" stroke="#ffd15c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-    pen: `<path d="M4 20L8.5 19L19 8.5L15.5 5L5 15.5L4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="13.5" y1="7" x2="17" y2="10.5" stroke="currentColor" stroke-width="1.8"/>`,
-    clock: `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="12,9 12,13 15,15" fill="none" stroke="#ffd15c" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="2" x2="15" y2="2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-    check: `<polyline points="5,12.5 10,17.5 19,6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-    lock: `<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7A4 4 0 0 1 16 7V11" fill="none" stroke="currentColor" stroke-width="2"/>`,
-    helm: `<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.8"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.8"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1" stroke="currentColor" stroke-width="1.6"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1" stroke="currentColor" stroke-width="1.6"/>`
+    hint: `<path d="M9 18H15M10 21H14M12 3A6 6 0 0 0 8.5 13.9C9.1 14.5 9.5 15.2 9.5 16H14.5C14.5 15.2 14.9 14.5 15.5 13.9A6 6 0 0 0 12 3Z" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    pen: `<path d="M4 20L8.5 19L19 8.5L15.5 5L5 15.5L4 20Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="13.5" y1="7" x2="17" y2="10.5" stroke="currentColor" stroke-width="1.7"/>`,
+    clock: `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><polyline points="12,9 12,13 15,15" fill="none" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"/><line x1="9" y1="2" x2="15" y2="2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`,
+    check: `<polyline points="5,12.5 10,17.5 19,6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    lock: `<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V7A4 4 0 0 1 16 7V11" fill="none" stroke="currentColor" stroke-width="1.9"/>`,
+    helm: `<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.6"/>`
   };
 
-  function icon(name, size = 18) {
+  function icon(name, size = 17) {
     return `<svg class="wa-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${ICONS[name] || ICONS.star}</svg>`;
   }
 
-  // 2. 鎏金星海罗盘（品牌主视觉）
+  // 晨曦鎏金星海罗盘（全局唯一渐变ID，避免多实例冲突）
   function compassSVG() {
-    return `<svg viewBox="-52 -52 104 104" width="44" height="44" aria-hidden="true">
+    const u = ++svgUid;
+    return `<svg viewBox="-52 -52 104 104" width="40" height="40" aria-hidden="true">
       <defs>
-        <linearGradient id="cgGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff9db"/><stop offset="48%" stop-color="#ffd15c"/><stop offset="100%" stop-color="#c26a08"/>
+        <linearGradient id="cgM_${u}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+        <linearGradient id="cgS_${u}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0d9488"/>
         </linearGradient>
       </defs>
-      <circle cx="0" cy="0" r="39" fill="#0b2545" stroke="url(#cgGold)" stroke-width="5"/>
-      <circle cx="0" cy="0" r="30" fill="none" stroke="#67e8f9" stroke-width="1.4" stroke-dasharray="4 4"/>
-      <polygon points="0,-48 9,-8 0,0 -9,-8" fill="url(#cgGold)" stroke="#081d38" stroke-width="1.6"/>
-      <polygon points="0,48 9,8 0,0 -9,8" fill="#5eead4" stroke="#081d38" stroke-width="1.6"/>
-      <polygon points="-48,0 -8,-9 0,0 -8,9" fill="#93c5fd" stroke="#081d38" stroke-width="1.6"/>
-      <polygon points="48,0 8,-9 0,0 8,9" fill="url(#cgGold)" stroke="#081d38" stroke-width="1.6"/>
-      <circle cx="0" cy="0" r="9" fill="#0b2545" stroke="#fff4b8" stroke-width="2.5"/>
-      <circle cx="0" cy="0" r="4.2" fill="#5eead4"/>
+      <circle cx="0" cy="0" r="42" fill="#f0fdfa" stroke="url(#cgM_${u})" stroke-width="3.5"/>
+      <circle cx="0" cy="0" r="33" fill="none" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <polygon points="0,-46 7,-7 0,0 -7,-7" fill="url(#cgM_${u})"/>
+      <polygon points="0,46 7,7 0,0 -7,7" fill="url(#cgS_${u})"/>
+      <polygon points="-46,0 -7,-7 0,0 -7,7" fill="#93c5fd"/>
+      <polygon points="46,0 7,-7 0,0 7,7" fill="url(#cgM_${u})"/>
+      <circle cx="0" cy="0" r="7.5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#0d9488"/>
     </svg>`;
   }
 
-  // 3. 手绘级「欧拉号」星海帆舰 SVG（更饱满的双层风帆、舷窗与浪花）
+  // 晨曦白帆木舰 SVG（无粗黑线、柔和晨光帆面层次）
   function shipSVG() {
-    return `<svg viewBox="0 0 170 148" aria-hidden="true">
+    return `<svg viewBox="0 0 180 150" aria-hidden="true">
       <defs>
-        <linearGradient id="sailMain" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fffef7"/><stop offset="60%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/>
+        <linearGradient id="mSail1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fcd34d"/>
         </linearGradient>
-        <linearGradient id="sailSub" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#67e8f9"/><stop offset="55%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/>
+        <linearGradient id="mSail2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#0ea5e9"/>
         </linearGradient>
-        <linearGradient id="hullWood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d97742"/><stop offset="100%" stop-color="#4c1d1d"/>
+        <linearGradient id="mHull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d9824b"/><stop offset="100%" stop-color="#7c3a1d"/>
         </linearGradient>
       </defs>
-      <ellipse cx="86" cy="128" rx="68" ry="11" fill="rgba(94,234,212,0.28)"/>
-      <path d="M84 10 V110" stroke="#0f2540" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M82 12 L34 18 L46 24 L34 30 L82 30 Z" fill="#f43f5e" stroke="#0f2540" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M77 36 Q62 74 22 95 L77 91 Z" fill="url(#sailMain)" stroke="#0f2540" stroke-width="2.8" stroke-linejoin="round"/>
-      <path d="M89 23 Q129 47 146 95 L89 87 Q103 65 89 23 Z" fill="url(#sailMain)" stroke="#0f2540" stroke-width="2.8" stroke-linejoin="round"/>
-      <path d="M95 38 Q121 56 133 81 L101 77 Q104 58 95 38 Z" fill="url(#sailSub)" opacity="0.9"/>
-      <polygon points="112,58 115,65 122,66 117,70 118,77 112,73 106,77 107,70 102,66 109,65" fill="#fffbeb"/>
-      <path d="M16 99 Q80 113 154 96 L132 123 Q86 136 38 123 Z" fill="url(#hullWood)" stroke="#0f2540" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M26 105 Q80 117 142 103" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="58" cy="117" r="3.6" fill="#fef08a" stroke="#0f2540" stroke-width="1.5"/>
-      <circle cx="82" cy="119" r="3.6" fill="#fef08a" stroke="#0f2540" stroke-width="1.5"/>
-      <circle cx="106" cy="117" r="3.6" fill="#fef08a" stroke="#0f2540" stroke-width="1.5"/>
-      <path d="M14 124 Q44 134 78 127 T152 123" fill="none" stroke="#e0f2fe" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="90" cy="128" rx="68" ry="10" fill="rgba(255,255,255,0.45)"/>
+      <path d="M88 14 V110" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M86 16 L46 23 L86 32 Z" fill="#f97316"/>
+      <path d="M82 38 Q68 74 28 96 L82 91 Z" fill="url(#mSail1)"/>
+      <path d="M93 26 Q132 48 148 94 L93 87 Q106 66 93 26 Z" fill="url(#mSail1)"/>
+      <path d="M98 40 Q122 57 134 81 L104 77 Q108 59 98 40 Z" fill="url(#mSail2)" opacity="0.72"/>
+      <path d="M22 99 Q86 112 156 97 L136 122 Q90 134 44 122 Z" fill="url(#mHull)"/>
+      <path d="M31 105 Q86 116 146 103" fill="none" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M18 125 Q50 134 84 128 T156 124" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
     </svg>`;
   }
 
-  // 4. 破框半身船长立绘（128px 大尺寸，放置在任务坞左下角破框而出！）
+  // 高雅领航员星海徽章（彻底告别幼稚圆脸简笔画！预留 assets/pilot_<id>.png 原画无缝挂载）
   function pilotBustSVG(avatarId = 'nova') {
-    const palettes = {
-      nova:    { coat: '#1d4ed8', trim: '#fde047', hair: '#1e293b', hat: '#0f2540', gem: '#38bdf8', skin: '#ffe4cf' },
-      lyra:    { coat: '#6d28d9', trim: '#f472b6', hair: '#312e81', hat: '#2e1065', gem: '#e879f9', skin: '#ffedd5' },
-      kestrel: { coat: '#c2410c', trim: '#fde047', hair: '#27272a', hat: '#431407', gem: '#38bdf8', skin: '#fed7aa' },
-      selene:  { coat: '#047857', trim: '#fde047', hair: '#134e4a', hat: '#064e3b', gem: '#5eead4', skin: '#fef3c7' }
+    const map = {
+      nova:    { name: '林澈', c1: '#0ea5e9', c2: '#0369a1', accent: '#fde68a', emblem: 'M0,-28 L7,-7 L28,0 L7,7 L0,28 L-7,7 L-28,0 L-7,-7 Z' },
+      lyra:    { name: '苏璃', c1: '#6366f1', c2: '#4338ca', accent: '#f9a8d4', emblem: 'M0,-26 C15,-26 26,-15 26,0 C26,15 15,26 0,26 C-15,26 -26,15 -26,0 C-26,-15 -15,-26 0,-26 Z M0,-14 L12,10 L-12,10 Z' },
+      kestrel: { name: '陆燃', c1: '#f59e0b', c2: '#b45309', accent: '#fef08a', emblem: 'M0,-26 L23,-13 L23,13 L0,26 L-23,13 L-23,-13 Z' },
+      selene:  { name: '洛汐', c1: '#14b8a6', c2: '#0f766e', accent: '#fde68a', emblem: 'M-24,14 C-10,14 -8,-22 0,-22 C8,-22 10,14 24,14' }
     };
-    const p = palettes[avatarId] || palettes.nova;
-    return `<svg viewBox="0 0 140 145" aria-hidden="true">
-      <defs>
-        <radialGradient id="bustGlow" cx="50%" cy="55%" r="50%">
-          <stop offset="0%" stop-color="${p.gem}" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="${p.gem}" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="70" cy="82" r="58" fill="url(#bustGlow)"/>
-      <!-- 飞扬船长披风与制服双肩 -->
-      <path d="M18 142 C22 102, 42 92, 70 92 C98 92, 118 102, 122 142 Z" fill="${p.hat}" stroke="#09192f" stroke-width="3"/>
-      <path d="M28 142 C32 106, 48 96, 70 96 C92 96, 108 106, 112 142 Z" fill="${p.coat}" stroke="#09192f" stroke-width="3"/>
-      <!-- 鎏金肩章与领结 -->
-      <rect x="26" y="102" width="18" height="8" rx="4" transform="rotate(-18 26 102)" fill="${p.trim}" stroke="#09192f" stroke-width="2"/>
-      <rect x="96" y="96" width="18" height="8" rx="4" transform="rotate(18 96 96)" fill="${p.trim}" stroke="#09192f" stroke-width="2"/>
-      <polygon points="70,98 58,114 70,126 82,114" fill="#fffbeb" stroke="#09192f" stroke-width="2"/>
-      <circle cx="70" cy="111" r="5" fill="${p.gem}" stroke="#09192f" stroke-width="1.8"/>
-      <!-- 后发 -->
-      <path d="M36 62 C32 82, 34 96, 42 102 C48 92, 48 78, 48 68 Z" fill="${p.hair}"/>
-      <path d="M104 62 C108 82, 106 96, 98 102 C92 92, 92 78, 92 68 Z" fill="${p.hair}"/>
-      <!-- 脸部轮廓与红晕 -->
-      <circle cx="70" cy="67" r="26" fill="${p.skin}" stroke="#09192f" stroke-width="3"/>
-      <ellipse cx="53" cy="74" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
-      <ellipse cx="87" cy="74" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
-      <!-- 明亮动漫双眸 -->
-      <ellipse cx="59" cy="68" rx="4.3" ry="5" fill="#0f172a"/>
-      <ellipse cx="81" cy="68" rx="4.3" ry="5" fill="#0f172a"/>
-      <circle cx="59" cy="69" r="2.6" fill="${p.gem}"/>
-      <circle cx="81" cy="69" r="2.6" fill="${p.gem}"/>
-      <circle cx="57.5" cy="66" r="1.5" fill="#ffffff"/>
-      <circle cx="79.5" cy="66" r="1.5" fill="#ffffff"/>
-      <path d="M65 80 Q70 85 76 80" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round"/>
-      <!-- 刘海 -->
-      <path d="M43 62 C46 44, 94 44, 97 62 C90 53, 81 51, 74 58 C69 50, 56 51, 43 62 Z" fill="${p.hair}" stroke="#09192f" stroke-width="2.4" stroke-linejoin="round"/>
-      <!-- 帅气星海船长帽 -->
-      <path d="M32 48 Q70 58 108 48 Q98 38 70 38 Q42 38 32 48 Z" fill="#09192f"/>
-      <path d="M36 46 C38 20, 54 14, 70 14 C86 14, 102 20, 104 46 Q70 54 36 46 Z" fill="${p.hat}" stroke="#09192f" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M41 43 Q70 50 99 43" fill="none" stroke="${p.trim}" stroke-width="4" stroke-linecap="round"/>
-      <!-- 帽徽罗盘星 -->
-      <circle cx="70" cy="30" r="8.5" fill="${p.trim}" stroke="#09192f" stroke-width="2"/>
-      <polygon points="70,23 72,28 77,30 72,32 70,37 68,32 63,30 68,28" fill="#ffffff"/>
-      <!-- 右手托举微缩发光星盘 -->
-      <g transform="translate(110, 114)">
-        <circle cx="0" cy="0" r="15" fill="#0b2545" stroke="${p.trim}" stroke-width="2.8"/>
-        <polygon points="0,-11 3,-3 11,0 3,3 0,11 -3,3 -11,0 -3,-3" fill="${p.gem}"/>
-      </g>
-    </svg>`;
+    const p = map[avatarId] || map.nova;
+    const gid = `pb_${avatarId}_${++svgUid}`;
+    return `<div class="art-slot pilot-slot" data-asset="assets/pilot_${avatarId}.png">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <radialGradient id="${gid}" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="${p.c1}"/>
+            <stop offset="100%" stop-color="${p.c2}"/>
+          </radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="62" fill="#ffffff" opacity="0.92"/>
+        <circle cx="70" cy="70" r="56" fill="url(#${gid})"/>
+        <circle cx="70" cy="70" r="48" fill="none" stroke="${p.accent}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.85"/>
+        <!-- 优雅领航员披风剪影与几何星徽 -->
+        <path d="M36 112 C42 86, 54 78, 70 78 C86 78, 98 86, 104 112 Q70 126 36 112 Z" fill="rgba(255,255,255,0.22)"/>
+        <g transform="translate(70, 64)">
+          <path d="${p.emblem}" fill="${avatarId === 'selene' ? 'none' : p.accent}" stroke="${p.accent}" stroke-width="${avatarId === 'selene' ? '4.5' : '1.5'}" stroke-linecap="round" opacity="0.95"/>
+        </g>
+        <circle cx="70" cy="64" r="6" fill="#ffffff"/>
+        <text x="70" y="109" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="2">${p.name}</text>
+      </svg>
+    </div>`;
   }
 
-  // 5. 纯矢量星际机甲/幻兽 BOSS 造型（替代 Emoji）
+  // 优雅几何圣殿守护者（无粗黑边，用于关卡 BOSS 栏）
   function bossSVG(chapId = '') {
-    let core = '#38bdf8', armor = '#1e293b', horn = '#fde047';
-    if (chapId.startsWith('ch')) { core = '#c084fc'; armor = '#2e1065'; horn = '#f472b6'; }
-    else if (chapId.startsWith('xb1')) { core = '#fbbf24'; armor = '#451a03'; horn = '#38bdf8'; }
-    else if (chapId.startsWith('xb2')) { core = '#fb7185'; armor = '#4c0519'; horn = '#fde047'; }
-    else if (chapId.startsWith('xb3')) { core = '#5eead4'; armor = '#083344'; horn = '#a78bfa'; }
-    return `<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
-      <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="${armor}" stroke="${horn}" stroke-width="2.5" stroke-linejoin="round"/>
-      <polygon points="10,16 2,6 18,12" fill="${horn}"/>
-      <polygon points="54,16 62,6 46,12" fill="${horn}"/>
-      <polygon points="32,12 48,24 44,46 20,46 16,24" fill="#0f172a" stroke="${core}" stroke-width="1.8"/>
-      <circle cx="32" cy="30" r="9" fill="${core}"/>
-      <circle cx="32" cy="30" r="4" fill="#ffffff"/>
-      <path d="M20 40 H44" stroke="${horn}" stroke-width="2.5" stroke-linecap="round"/>
+    let c1 = '#0ea5e9', c2 = '#0369a1', gold = '#f59e0b';
+    if (chapId.startsWith('ch')) { c1 = '#8b5cf6'; c2 = '#5b21b6'; gold = '#fbbf24'; }
+    else if (chapId.startsWith('xb1')) { c1 = '#f59e0b'; c2 = '#b45309'; gold = '#38bdf8'; }
+    else if (chapId.startsWith('xb2')) { c1 = '#f43f5e'; c2 = '#be123c'; gold = '#fde68a'; }
+    else if (chapId.startsWith('xb3')) { c1 = '#14b8a6'; c2 = '#0f766e'; gold = '#fde047'; }
+    return `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+      <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="${c2}" opacity="0.92"/>
+      <polygon points="32,4 56,18 32,32 8,18" fill="${c1}"/>
+      <polygon points="32,14 46,24 42,44 22,44 18,24" fill="#fffdf8" opacity="0.9"/>
+      <circle cx="32" cy="31" r="8" fill="${c1}"/>
+      <circle cx="32" cy="31" r="3.5" fill="${gold}"/>
     </svg>`;
   }
 
-  // 6. 殿堂级多层绘本浮岛公共元件：浪花浅滩 + 明暗双切面礁岩 + 苍松/棕榈/灌木/小旗
-  function richShore(foamCol, sandCol, grassTop, grassSide, rockDark, rockLight) {
+  // 《纪念碑谷》×水彩绘本风：无粗黑线、柔和晨光体积切面底座
+  function watercolorBase(id, waterTint, sandLight, grassLight, grassMid, cliffLight, cliffDark) {
     return `
-      <!-- 海面波纹与雪白浪花环 -->
-      <ellipse cx="160" cy="188" rx="146" ry="30" fill="${foamCol}" opacity="0.24"/>
-      <ellipse cx="160" cy="182" rx="136" ry="26" fill="#e0f2fe" opacity="0.88"/>
-      <ellipse cx="160" cy="179" rx="126" ry="23" fill="${sandCol}"/>
-      <!-- 底部悬浮晶岩双切面 -->
-      <path d="M40 166 L66 202 L102 192 L134 222 L162 232 L196 216 L228 194 L260 198 L280 166 Z" fill="${rockDark}" stroke="#0b2239" stroke-width="2.8" stroke-linejoin="round"/>
-      <path d="M66 202 L102 192 L134 222 L152 178 L82 172 Z" fill="${rockLight}" opacity="0.62"/>
-      <path d="M196 216 L228 194 L260 198 L244 172 L182 178 Z" fill="${rockLight}" opacity="0.46"/>
-      <!-- 厚实岛屿草坡侧面与顶面 -->
-      <path d="M34 162 Q52 132 160 130 Q268 132 286 162 Q266 184 220 184 Q190 192 160 192 Q130 192 100 184 Q54 184 34 162 Z" fill="${grassSide}" stroke="#0b2239" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M44 156 Q68 132 160 130 Q252 132 276 156 Q246 172 160 174 Q74 172 44 156 Z" fill="${grassTop}"/>
-      <!-- 前景散落礁石与海面波光线 -->
-      <polygon points="24,180 31,170 42,174 44,184" fill="${rockLight}" stroke="#0b2239" stroke-width="1.8"/>
-      <polygon points="278,176 286,166 296,171 294,181" fill="${rockLight}" stroke="#0b2239" stroke-width="1.8"/>
-      <ellipse cx="64" cy="206" rx="14" ry="2" fill="#ffffff" opacity="0.8"/>
-      <ellipse cx="246" cy="204" rx="16" ry="2" fill="#ffffff" opacity="0.8"/>
+      <defs>
+        <linearGradient id="wb_${id}_g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${grassLight}"/><stop offset="100%" stop-color="${grassMid}"/>
+        </linearGradient>
+        <linearGradient id="wb_${id}_c" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${cliffLight}"/><stop offset="100%" stop-color="${cliffDark}"/>
+        </linearGradient>
+      </defs>
+      <!-- 翡翠浅滩水晕与柔和白沫 -->
+      <ellipse cx="160" cy="186" rx="144" ry="27" fill="${waterTint}" opacity="0.34"/>
+      <ellipse cx="160" cy="181" rx="132" ry="22" fill="#ffffff" opacity="0.72"/>
+      <ellipse cx="160" cy="178" rx="122" ry="19" fill="${sandLight}"/>
+      <!-- 无黑线柔和渐变浮空岩层 -->
+      <path d="M42 168 L74 202 L116 196 L156 226 L198 208 L236 196 L276 168 Z" fill="url(#wb_${id}_c)"/>
+      <path d="M42 168 L116 196 L156 226 L152 174 Z" fill="#ffffff" opacity="0.24"/>
+      <path d="M156 226 L198 208 L276 168 L164 176 Z" fill="#0f2942" opacity="0.14"/>
+      <!-- 岛屿温柔草坡 -->
+      <path d="M36 162 Q58 134 160 132 Q262 134 284 162 Q256 184 160 186 Q64 184 36 162 Z" fill="url(#wb_${id}_g)"/>
+      <ellipse cx="160" cy="154" rx="108" ry="18" fill="#ffffff" opacity="0.22"/>
     `;
   }
 
-  function cragPeak(x, y, w, h, darkCol, lightCol, snow = false) {
-    const hw = w / 2;
-    return `<g transform="translate(${x},${y})">
-      <polygon points="${-hw},0 -6,${-h} 10,${-h * 0.88} ${hw},0" fill="${darkCol}" stroke="#0b2239" stroke-width="2.6" stroke-linejoin="round"/>
-      <polygon points="${-hw},0 -6,${-h} 4,${-h * 0.42} -12,0" fill="${lightCol}"/>
-      ${snow ? `<polygon points="-21,${-h * 0.65} -6,${-h} 10,${-h * 0.88} 20,${-h * 0.62} 6,${-h * 0.56} -6,${-h * 0.66}" fill="#f0f9ff" stroke="#0b2239" stroke-width="1.8" stroke-linejoin="round"/>` : ''}
-    </g>`;
-  }
-
-  function pineTree(x, y, s = 1, snow = false) {
-    const c1 = snow ? '#38bdf8' : '#0d9488', c2 = snow ? '#bae6fd' : '#2dd4bf';
+  function softTree(x, y, s = 1, cLight = '#6ee7b7', cDark = '#0d9488') {
     return `<g transform="translate(${x},${y}) scale(${s})">
-      <rect x="-3.5" y="-10" width="7" height="11" fill="#5c3a21" stroke="#0b2239" stroke-width="1.8"/>
-      <polygon points="-20,-8 0,-34 20,-8" fill="${c1}" stroke="#0b2239" stroke-width="2.2" stroke-linejoin="round"/>
-      <polygon points="-16,-22 0,-46 16,-22" fill="${c2}" stroke="#0b2239" stroke-width="2.2" stroke-linejoin="round"/>
-      <polygon points="-11,-35 0,-56 11,-35" fill="${snow ? '#f0f9ff' : '#5eead4'}" stroke="#0b2239" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="-2.5" y="-10" width="5" height="11" rx="2" fill="#9a6b4c"/>
+      <polygon points="0,-54 -16,-14 0,-10" fill="${cLight}"/>
+      <polygon points="0,-54 16,-14 0,-10" fill="${cDark}"/>
     </g>`;
   }
 
-  function flagPin(x, y, col = '#f43f5e', s = 1) {
-    return `<g transform="translate(${x},${y}) scale(${s})">
-      <line x1="0" y1="0" x2="0" y2="-30" stroke="#0b2239" stroke-width="2.6" stroke-linecap="round"/>
-      <polygon points="0,-29 22,-23 0,-16" fill="${col}" stroke="#0b2239" stroke-width="2" stroke-linejoin="round"/>
-    </g>`;
-  }
-
-  // 7. 5 座殿堂级多层手绘矢量 SVG 星岛
-  const BOOK_ISLANDS = {
-    // 01 必修第一册：函数风帆岛（双切面翠崖 + 螺旋红白灯塔 + 木梁四叶风车 + 发光正弦彩虹拱桥）
-    b1: () => `<svg viewBox="0 -18 320 256" aria-hidden="true">
-      ${richShore('#38bdf8', '#fde68a', '#6ee7b7', '#059669', '#164e63', '#38bdf8')}
-      ${cragPeak(86, 150, 92, 86, '#0f766e', '#2dd4bf')}
-      ${cragPeak(228, 152, 88, 78, '#115e59', '#14b8a6')}
-      ${pineTree(62, 158, 0.85)}${pineTree(252, 156, 0.9)}
-      <!-- 正弦函数发光金虹桥 -->
-      <path d="M56 134 Q108 62 160 120 T264 102" fill="none" stroke="#0b2239" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M56 134 Q108 62 160 120 T264 102" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M56 134 Q108 62 160 120 T264 102" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="6 6"/>
-      <!-- 主风车灯塔复合奇观 -->
-      <g transform="translate(158, 156)">
-        <path d="M-32 0 L-20 -88 H20 L32 0 Z" fill="#fffbeb" stroke="#0b2239" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M8 -88 H20 L32 0 H14 Z" fill="#fde68a" opacity="0.65"/>
-        <path d="M-26 -24 L23 -40 L26 -20 L-29 -4 Z" fill="#ef4444"/>
-        <path d="M-22 -60 L19 -74 L21 -56 L-24 -42 Z" fill="#ef4444"/>
-        <rect x="-26" y="-94" width="52" height="8" rx="3" fill="#fbbf24" stroke="#0b2239" stroke-width="2.6"/>
-        <rect x="-19" y="-116" width="38" height="22" rx="3" fill="#fef08a" stroke="#0b2239" stroke-width="2.6"/>
-        <circle cx="0" cy="-105" r="7" fill="#ffffff"/>
-        <path d="M-26 -116 L0 -138 L26 -116 Z" fill="#ef4444" stroke="#0b2239" stroke-width="2.8" stroke-linejoin="round"/>
-        <circle cx="0" cy="-143" r="4.5" fill="#fde047" stroke="#0b2239" stroke-width="2"/>
-        <!-- 精细木格风车四翼 -->
-        <g transform="translate(0, -62) rotate(24)">
-          ${[0, 90, 180, 270].map(deg => `<g transform="rotate(${deg})">
-            <line x1="0" y1="0" x2="0" y2="-52" stroke="#78350f" stroke-width="3.2"/>
-            <polygon points="2,-12 16,-15 19,-49 2,-46" fill="#fffef5" stroke="#0b2239" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="2,-38 18,-41 19,-49 2,-46" fill="#38bdf8"/>
-          </g>`).join('')}
-          <circle cx="0" cy="0" r="8" fill="#fbbf24" stroke="#0b2239" stroke-width="2.6"/>
-        </g>
-        <rect x="-10" y="-25" width="20" height="25" rx="9" fill="#78350f" stroke="#0b2239" stroke-width="2.6"/>
-      </g>
-      <circle cx="96" cy="158" r="13" fill="#34d399" stroke="#0b2239" stroke-width="2.4"/>
-      <circle cx="111" cy="162" r="10" fill="#a7f3d0" stroke="#0b2239" stroke-width="2.2"/>
-      <circle cx="218" cy="160" r="12" fill="#34d399" stroke="#0b2239" stroke-width="2.4"/>
-      ${flagPin(212, 148, '#f59e0b', 0.85)}
-    </svg>`,
-
-    // 02 必修第二册：复空圣殿岛（紫晶山崖 + 星辉飞瀑与水雾泡 + 帕特农鎏金四柱神殿 + 殿顶3D透视魔方与复平面星环）
-    b2: () => `<svg viewBox="0 -18 320 256" aria-hidden="true">
-      ${richShore('#c084fc', '#fde68a', '#e9d5ff', '#7c3aed', '#2e1065', '#a78bfa')}
-      ${cragPeak(76, 152, 88, 92, '#581c87', '#a855f7')}
-      ${cragPeak(238, 150, 86, 84, '#4c1d95', '#8b5cf6')}
-      <!-- 飞流直下的星海瀑布与浪花泡泡 -->
-      <path d="M104 150 Q94 186 104 228 L134 228 Q124 186 132 150 Z" fill="#38bdf8" stroke="#0b2239" stroke-width="2.2"/>
-      <path d="M114 152 Q106 186 114 226 M123 154 Q117 188 124 224" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="102" cy="226" r="6" fill="#f0f9ff"/><circle cx="118" cy="229" r="7.5" fill="#ffffff"/><circle cx="134" cy="226" r="5.5" fill="#f0f9ff"/>
-      <!-- 帕特农鎏金立体几何神殿 -->
-      <g transform="translate(168, 154)">
-        <rect x="-62" y="-12" width="124" height="12" rx="3" fill="#fcd34d" stroke="#0b2239" stroke-width="2.8"/>
-        <rect x="-54" y="-21" width="108" height="9" rx="2" fill="#fef3c7" stroke="#0b2239" stroke-width="2.4"/>
-        <rect x="-46" y="-72" width="92" height="51" fill="#312e81" stroke="#0b2239" stroke-width="2.4"/>
-        ${[-42, -16, 10, 36].map(x => `
-          <rect x="${x}" y="-72" width="12" height="51" rx="2" fill="#ffffff" stroke="#0b2239" stroke-width="2.4"/>
-          <rect x="${x - 2}" y="-76" width="16" height="6" rx="1.5" fill="#fde68a" stroke="#0b2239" stroke-width="2"/>
-        `).join('')}
-        <polygon points="-64,-76 0,-110 64,-76" fill="#fbbf24" stroke="#0b2239" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="-44,-81 0,-103 44,-81" fill="#7c3aed" stroke="#0b2239" stroke-width="2"/>
-        <!-- 悬浮 3D 欧氏立方体与复平面旋转金环 -->
-        <g transform="translate(0, -130)">
-          <ellipse cx="0" cy="4" rx="44" ry="12" fill="none" stroke="#fde047" stroke-width="3" transform="rotate(-14)"/>
-          <polygon points="0,-22 20,-11 0,0 -20,-11" fill="#67e8f9" stroke="#0b2239" stroke-width="2.4" stroke-linejoin="round"/>
-          <polygon points="-20,-11 0,0 0,22 -20,11" fill="#0284c7" stroke="#0b2239" stroke-width="2.4" stroke-linejoin="round"/>
-          <polygon points="20,-11 0,0 0,22 20,11" fill="#818cf8" stroke="#0b2239" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="38" cy="-6" r="4.5" fill="#fef08a"/>
-        </g>
-      </g>
-      <!-- 金色神殿石阶与浮空晶石 -->
-      <rect x="148" y="156" width="40" height="6" rx="2" fill="#fde68a" stroke="#0b2239" stroke-width="1.8"/>
-      <rect x="142" y="162" width="52" height="6" rx="2" fill="#fcd34d" stroke="#0b2239" stroke-width="1.8"/>
-      <polygon points="50,110 58,96 66,110 58,124" fill="#e879f9" stroke="#0b2239" stroke-width="2"/>
-      <polygon points="266,104 274,90 282,104 274,118" fill="#67e8f9" stroke="#0b2239" stroke-width="2"/>
-    </svg>`,
-
-    // 03 选择性必修第一册：星轨天穹岛（雪顶奇峰 + 皇家蓝金天文台 + 黄铜巨型望远镜探星光束 + 双焦点圆锥曲线星环）
-    xb1: () => `<svg viewBox="0 -18 320 256" aria-hidden="true">
-      ${richShore('#fbbf24', '#fef08a', '#fde68a', '#d97706', '#1e3a8a', '#60a5fa')}
-      ${cragPeak(74, 152, 96, 102, '#1e40af', '#60a5fa', true)}
-      ${cragPeak(240, 150, 90, 92, '#1d4ed8', '#93c5fd', true)}
-      ${pineTree(56, 160, 0.92, true)}${pineTree(258, 158, 0.88, true)}
-      <!-- 皇家蓝金天文台与巨型折射望远镜 -->
-      <g transform="translate(160, 156)">
-        <rect x="-56" y="-54" width="112" height="54" rx="6" fill="#f8fafc" stroke="#0b2239" stroke-width="3"/>
-        <rect x="18" y="-52" width="36" height="50" fill="#cbd5e1"/>
-        <path d="M-56 -58 A56 56 0 0 1 56 -58 Z" fill="#2563eb" stroke="#0b2239" stroke-width="3"/>
-        <path d="M-50 -60 Q-42 -102 0 -112 Q-22 -94 -20 -60 Z" fill="#60a5fa"/>
-        <rect x="-62" y="-62" width="124" height="11" rx="4" fill="#fbbf24" stroke="#0b2239" stroke-width="2.8"/>
-        <rect x="-16" y="-36" width="32" height="36" rx="14" fill="#1e3a8a" stroke="#0b2239" stroke-width="2.8"/>
-        <circle cx="-34" cy="-28" r="8" fill="#fde047" stroke="#0b2239" stroke-width="2.4"/>
-        <circle cx="34" cy="-28" r="8" fill="#fde047" stroke="#0b2239" stroke-width="2.4"/>
-        <!-- 黄铜望远镜筒与探星光锥 -->
-        <g transform="translate(10, -88) rotate(-30)">
-          <polygon points="58,-14 128,-38 128,38 58,14" fill="#5eead4" opacity="0.28"/>
-          <rect x="-8" y="-9" width="46" height="18" rx="3" fill="#fbbf24" stroke="#0b2239" stroke-width="2.6"/>
-          <rect x="30" y="-12" width="32" height="24" rx="3" fill="#0284c7" stroke="#0b2239" stroke-width="2.8"/>
-          <rect x="56" y="-15" width="9" height="30" rx="2" fill="#fde047" stroke="#0b2239" stroke-width="2.6"/>
-        </g>
-        <!-- 环绕天文台的圆锥曲线椭圆行星环 -->
-        <ellipse cx="0" cy="-70" rx="84" ry="22" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="10 6" transform="rotate(-14)"/>
-        <circle cx="-66" cy="-53" r="6.5" fill="#fb7185" stroke="#0b2239" stroke-width="2"/>
-        <circle cx="72" cy="-88" r="8" fill="#5eead4" stroke="#0b2239" stroke-width="2"/>
-      </g>
-    </svg>`,
-
-    // 04 选择性必修第二册：微积分浮空塔（重峦赤岩 + 盛放粉樱古树 + 朱金飞檐三层天守阁 + 朱红鸟居 + 塔尖切线导数光刃）
-    xb2: () => `<svg viewBox="0 -18 320 256" aria-hidden="true">
-      ${richShore('#fb7185', '#fde68a', '#fbcfe8', '#db2777', '#4c0519', '#f43f5e')}
-      ${cragPeak(78, 150, 92, 88, '#881337', '#fb7185')}
-      ${cragPeak(236, 152, 84, 80, '#9f1239', '#f43f5e')}
-      <!-- 左右盛放樱花古树 -->
-      <g transform="translate(68, 156)">
-        <path d="M0 0 L-4 -28 L-20 -44 M-4 -20 L16 -44" fill="none" stroke="#4a2532" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="-18" cy="-46" r="15" fill="#f9a8d4" stroke="#0b2239" stroke-width="2.2"/>
-        <circle cx="14" cy="-45" r="14" fill="#fbcfe8" stroke="#0b2239" stroke-width="2.2"/>
-        <circle cx="-2" cy="-56" r="16" fill="#f472b6" stroke="#0b2239" stroke-width="2.2"/>
-      </g>
-      <g transform="translate(250, 154) scale(0.92)">
-        <path d="M0 0 L4 -28 L20 -44 M4 -20 L-16 -44" fill="none" stroke="#4a2532" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="18" cy="-46" r="15" fill="#f9a8d4" stroke="#0b2239" stroke-width="2.2"/>
-        <circle cx="-14" cy="-45" r="14" fill="#fbcfe8" stroke="#0b2239" stroke-width="2.2"/>
-        <circle cx="2" cy="-56" r="16" fill="#f472b6" stroke="#0b2239" stroke-width="2.2"/>
-      </g>
-      <!-- 三层朱金飞檐微积分天守阁 -->
-      <g transform="translate(160, 154)">
-        <line x1="0" y1="-112" x2="0" y2="-146" stroke="#0b2239" stroke-width="4" stroke-linecap="round"/>
-        ${[0, 1, 2].map(i => {
-          const y = -i * 34, s = 1 - i * 0.16;
-          return `<g transform="translate(0, ${y}) scale(${s})">
-            <rect x="-44" y="-34" width="88" height="34" rx="2" fill="#dc2626" stroke="#0b2239" stroke-width="2.8"/>
-            <rect x="-34" y="-29" width="68" height="22" fill="#fef08a" stroke="#0b2239" stroke-width="2"/>
-            ${[-22, -7, 8, 23].map(x => `<rect x="${x}" y="-27" width="5" height="18" fill="#78350f"/>`).join('')}
-            <path d="M-62 -34 Q-26 -38 0 -56 Q26 -38 62 -34 L46 -26 H-46 Z" fill="#1e293b" stroke="#0b2239" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M-56 -33 Q0 -43 56 -33" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-          </g>`;
-        }).join('')}
-        <rect x="-12" y="-24" width="24" height="24" rx="3" fill="#1e293b" stroke="#fbbf24" stroke-width="2.2"/>
-        <!-- 塔顶瞬时变化率切线金刃 -->
-        <circle cx="0" cy="-146" r="6" fill="#fde047" stroke="#0b2239" stroke-width="2.2"/>
-        <line x1="-58" y1="-128" x2="58" y2="-164" stroke="#5eead4" stroke-width="3.2" stroke-dasharray="7 5"/>
-      </g>
-    </svg>`,
-
-    // 05 选择性必修第三册：高斯极光岛（冰川雪松 + 杨辉三角发光冰晶金字塔 + 正态分布钟形极光护盾穹顶）
-    xb3: () => `<svg viewBox="0 -18 320 256" aria-hidden="true">
-      ${richShore('#5eead4', '#e0f2fe', '#ccfbf1', '#0d9488', '#083344', '#22d3ee')}
-      ${cragPeak(72, 152, 86, 94, '#155e75', '#67e8f9', true)}
-      ${cragPeak(246, 152, 86, 90, '#164e63', '#22d3ee', true)}
-      ${pineTree(54, 158, 0.9, true)}${pineTree(264, 158, 0.9, true)}
-      <!-- 正态分布钟形曲线极光能量护盾 -->
-      <path d="M44 148 C88 148, 114 20, 160 20 C206 20, 232 148, 276 148" fill="rgba(94,234,212,0.16)" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
-      <path d="M44 148 C88 148, 114 20, 160 20 C206 20, 232 148, 276 148" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="6 6"/>
-      <!-- 杨辉三角双切面冰晶金字塔圣殿 -->
-      <g transform="translate(160, 156)">
-        <polygon points="-64,0 0,-116 64,0" fill="#38bdf8" stroke="#0b2239" stroke-width="3" stroke-linejoin="round"/>
-        <polygon points="0,-116 64,0 12,0" fill="#0284c7" opacity="0.68"/>
-        <polygon points="-64,0 0,-116 -12,0" fill="#bae6fd" opacity="0.55"/>
-        <!-- 杨辉三角排列发光星珠 (1 / 1 1 / 1 2 1 / 1 3 3 1) -->
-        ${[[0, -88], [-15, -62], [15, -62], [-30, -36], [0, -36], [30, -36], [-44, -12], [-15, -12], [15, -12], [44, -12]].map(([cx, cy], idx) =>
-          `<circle cx="${cx}" cy="${cy}" r="${idx === 4 ? 6.2 : 4.6}" fill="${idx === 4 ? '#fde047' : '#fffbeb'}" stroke="#0b2239" stroke-width="2"/>`
-        ).join('')}
-        <circle cx="0" cy="-124" r="7" fill="#fde047" stroke="#0b2239" stroke-width="2.4"/>
-      </g>
-    </svg>`
+  // 全五座高清手绘吉卜力水彩透明底原画（大满贯集齐！）
+  const HD_ISLANDS = {
+    b1: 'assets/island_b1.png?v=9.3',
+    b2: 'assets/island_b2.png?v=9.3',
+    xb1: 'assets/island_xb1.png?v=9.3',
+    xb2: 'assets/island_xb2.png?v=9.3',
+    xb3: 'assets/island_xb3.png?v=9.3'
   };
 
-  // 8. 景深悬崖 + 母子双星鲸 + 极光镜面夜海动态 Canvas 画卷
+  function wrapIsland(id, fallbackSvg) {
+    if (HD_ISLANDS[id]) {
+      return `<div class="art-slot island-slot has-hd"><img class="hd-art" src="${HD_ISLANDS[id]}" alt="" loading="eager" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';this.parentElement.classList.remove('has-hd');" /><div class="island-fallback" style="display:none;width:100%;height:100%">${fallbackSvg}</div></div>`;
+    }
+    return `<div class="art-slot island-slot">${fallbackSvg}</div>`;
+  }
+
+  // 5 座「高清手绘水彩原画 / 无黑线晨曦水彩体积」奇幻海岛
+  const BOOK_ISLANDS = {
+    b1: () => wrapIsland('b1', `<svg viewBox="0 -16 320 250" aria-hidden="true">
+        ${watercolorBase('b1', '#5eead4', '#fef3c7', '#86efac', '#10b981', '#cbd5e1', '#64748b')}
+        <!-- 晨光远近双切面翠峰 -->
+        <polygon points="88,82 48,154 88,154" fill="#34d399"/><polygon points="88,82 132,154 88,154" fill="#0f766e"/>
+        <polygon points="228,88 188,154 228,154" fill="#2dd4bf"/><polygon points="228,88 268,154 228,154" fill="#115e59"/>
+        ${softTree(62, 160, 0.85)}${softTree(252, 158, 0.9)}
+        <!-- 晨曦正弦金虹桥 -->
+        <path d="M56 136 Q108 68 160 120 T264 104" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+        <path d="M56 136 Q108 68 160 120 T264 104" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        <!-- 无黑线红白风车灯塔 -->
+        <g transform="translate(158, 156)">
+          <polygon points="-28,0 -17,-86 0,-86 0,0" fill="#fffdf8"/>
+          <polygon points="0,-86 17,-86 28,0 0,0" fill="#e2e8f0"/>
+          <polygon points="-24,-22 22,-36 25,-20 -26,-6" fill="#fb7185" opacity="0.9"/>
+          <polygon points="-20,-58 18,-70 20,-55 -22,-43" fill="#fb7185" opacity="0.9"/>
+          <rect x="-22" y="-92" width="44" height="7" rx="3" fill="#fbbf24"/>
+          <rect x="-16" y="-114" width="32" height="22" rx="3" fill="#fef08a"/>
+          <polygon points="-24,-114 0,-136 0,-114" fill="#f43f5e"/>
+          <polygon points="0,-136 24,-114 0,-114" fill="#be123c"/>
+          <g transform="translate(0, -60) rotate(22)">
+            ${[0, 90, 180, 270].map(d => `<g transform="rotate(${d})">
+              <rect x="-1.5" y="-48" width="3" height="48" fill="#b45309"/>
+              <polygon points="2,-12 15,-14 17,-46 2,-44" fill="#ffffff" opacity="0.95"/>
+              <polygon points="2,-36 16,-38 17,-46 2,-44" fill="#38bdf8"/>
+            </g>`).join('')}
+            <circle cx="0" cy="0" r="6.5" fill="#f59e0b"/>
+          </g>
+        </g>
+      </svg>`),
+
+    b2: () => wrapIsland('b2', `<svg viewBox="0 -16 320 250" aria-hidden="true">
+        ${watercolorBase('b2', '#93c5fd', '#fef9c3', '#c7d2fe', '#6366f1', '#94a3b8', '#475569')}
+        <polygon points="78,78 40,154 78,154" fill="#a5b4fc"/><polygon points="78,78 118,154 78,154" fill="#4f46e5"/>
+        <polygon points="240,86 202,154 240,154" fill="#818cf8"/><polygon points="240,86 276,154 240,154" fill="#4338ca"/>
+        <!-- 晶莹天蓝瀑布 -->
+        <path d="M108 152 Q100 186 108 224 L132 224 Q124 186 130 152 Z" fill="#38bdf8" opacity="0.82"/>
+        <path d="M116 154 Q110 186 117 222" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <!-- 象牙白帕特农立体神殿 + 悬浮水晶立方体 -->
+        <g transform="translate(166, 154)">
+          <rect x="-60" y="-12" width="120" height="12" rx="3" fill="#fef3c7"/>
+          <rect x="-52" y="-20" width="104" height="8" rx="2" fill="#ffffff"/>
+          <rect x="-44" y="-72" width="88" height="52" fill="#312e81" opacity="0.85"/>
+          ${[-40, -15, 10, 35].map(x => `<rect x="${x}" y="-72" width="11" height="52" fill="#ffffff"/><rect x="${x + 6}" y="-72" width="5" height="52" fill="#cbd5e1"/>`).join('')}
+          <polygon points="-62,-74 0,-108 0,-74" fill="#fde68a"/>
+          <polygon points="0,-108 62,-74 0,-74" fill="#f59e0b"/>
+          <g transform="translate(0, -130)">
+            <ellipse cx="0" cy="4" rx="44" ry="11" fill="none" stroke="#f59e0b" stroke-width="2.4" transform="rotate(-12)"/>
+            <polygon points="0,-22 20,-11 0,0 -20,-11" fill="#bae6fd"/>
+            <polygon points="-20,-11 0,0 0,22 -20,11" fill="#38bdf8"/>
+            <polygon points="20,-11 0,0 0,22 20,11" fill="#6366f1"/>
+          </g>
+        </g>
+      </svg>`),
+
+    xb1: () => wrapIsland('xb1', `<svg viewBox="0 -16 320 250" aria-hidden="true">
+        ${watercolorBase('xb1', '#7dd3fc', '#fef3c7', '#fde68a', '#f59e0b', '#cbd5e1', '#64748b')}
+        <polygon points="74,64 36,154 74,154" fill="#bae6fd"/><polygon points="74,64 114,154 74,154" fill="#3b82f6"/>
+        <polygon points="74,64 58,98 74,92 89,98" fill="#ffffff"/>
+        <polygon points="242,74 206,154 242,154" fill="#93c5fd"/><polygon points="242,74 276,154 242,154" fill="#2563eb"/>
+        <polygon points="242,74 228,104 242,98 255,104" fill="#ffffff"/>
+        ${softTree(56, 160, 0.85, '#bae6fd', '#0284c7')}${softTree(260, 158, 0.85, '#bae6fd', '#0284c7')}
+        <!-- 晴空蓝白皇家天文台 -->
+        <g transform="translate(160, 156)">
+          <rect x="-54" y="-52" width="54" height="52" fill="#fffdf8"/>
+          <rect x="0" y="-52" width="54" height="52" fill="#e2e8f0"/>
+          <path d="M-54 -54 A54 54 0 0 1 54 -54 Z" fill="#38bdf8"/>
+          <path d="M0 -108 A54 54 0 0 1 54 -54 L0 -54 Z" fill="#0284c7"/>
+          <rect x="-60" y="-58" width="120" height="9" rx="4" fill="#f59e0b"/>
+          <rect x="-14" y="-34" width="28" height="34" rx="14" fill="#1e3a8a"/>
+          <g transform="translate(12, -84) rotate(-28)">
+            <polygon points="56,-12 120,-34 120,34 56,12" fill="#38bdf8" opacity="0.22"/>
+            <rect x="-6" y="-8" width="44" height="16" rx="3" fill="#fbbf24"/>
+            <rect x="28" y="-11" width="32" height="22" rx="3" fill="#0284c7"/>
+          </g>
+          <ellipse cx="0" cy="-68" rx="84" ry="20" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="9 6" transform="rotate(-12)"/>
+          <circle cx="72" cy="-84" r="7" fill="#0ea5e9"/>
+        </g>
+      </svg>`),
+
+    xb2: () => wrapIsland('xb2', `<svg viewBox="0 -16 320 250" aria-hidden="true">
+        ${watercolorBase('xb2', '#fbcfe8', '#fef3c7', '#fecdd3', '#fb7185', '#cbd5e1', '#64748b')}
+        <polygon points="82,78 44,154 82,154" fill="#fda4af"/><polygon points="82,78 122,154 82,154" fill="#e11d48"/>
+        <polygon points="236,84 198,154 236,154" fill="#f9a8d4"/><polygon points="236,84 274,154 236,154" fill="#be185d"/>
+        <!-- 淡雅水彩粉樱 -->
+        <g transform="translate(68, 156)">
+          <path d="M0 0 L-3 -26 L-18 -42 M-3 -18 L14 -42" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-16" cy="-44" r="15" fill="#fbcfe8"/><circle cx="14" cy="-42" r="13" fill="#fce7f3"/><circle cx="-1" cy="-54" r="16" fill="#f9a8d4"/>
+        </g>
+        <g transform="translate(250, 154) scale(0.9)">
+          <path d="M0 0 L3 -26 L18 -42 M3 -18 L-14 -42" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="16" cy="-44" r="15" fill="#fbcfe8"/><circle cx="-14" cy="-42" r="13" fill="#fce7f3"/><circle cx="1" cy="-54" r="16" fill="#f9a8d4"/>
+        </g>
+        <!-- 朱红暖金三层飞檐塔 -->
+        <g transform="translate(160, 154)">
+          <line x1="0" y1="-112" x2="0" y2="-144" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+          ${[0, 1, 2].map(i => {
+            const y = -i * 34, s = 1 - i * 0.16;
+            return `<g transform="translate(0, ${y}) scale(${s})">
+              <rect x="-42" y="-34" width="42" height="34" fill="#f43f5e"/>
+              <rect x="0" y="-34" width="42" height="34" fill="#be123c"/>
+              <rect x="-30" y="-28" width="60" height="20" fill="#fef3c7"/>
+              <path d="M-60 -34 Q-24 -38 0 -55 L0 -26 H-44 Z" fill="#334155"/>
+              <path d="M0 -55 Q24 -38 60 -34 L44 -26 H0 Z" fill="#1e293b"/>
+              <path d="M-54 -33 Q0 -42 54 -33" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            </g>`;
+          }).join('')}
+          <circle cx="0" cy="-144" r="5.5" fill="#f59e0b"/>
+          <line x1="-58" y1="-126" x2="58" y2="-162" stroke="#0d9488" stroke-width="3" stroke-dasharray="7 5"/>
+        </g>
+      </svg>`),
+
+    xb3: () => wrapIsland('xb3', `<svg viewBox="0 -16 320 250" aria-hidden="true">
+        ${watercolorBase('xb3', '#99f6e4', '#f0fdfa', '#ccfbf1', '#14b8a6', '#bae6fd', '#0284c7')}
+        <polygon points="74,72 38,154 74,154" fill="#e0f2fe"/><polygon points="74,72 110,154 74,154" fill="#38bdf8"/>
+        <polygon points="246,76 210,154 246,154" fill="#bae6fd"/><polygon points="246,76 280,154 246,154" fill="#0ea5e9"/>
+        ${softTree(54, 158, 0.85, '#e0f2fe', '#0ea5e9')}${softTree(264, 158, 0.85, '#e0f2fe', '#0ea5e9')}
+        <!-- 正态分布晨光虹桥 -->
+        <path d="M46 148 C90 148, 114 24, 160 24 C206 24, 230 148, 274 148" fill="rgba(56,189,248,0.12)" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 水晶杨辉三角圣殿 -->
+        <g transform="translate(160, 156)">
+          <polygon points="-62,0 0,-116 0,0" fill="#bae6fd"/>
+          <polygon points="0,-116 62,0 0,0" fill="#38bdf8"/>
+          ${[[0, -88], [-15, -62], [15, -62], [-30, -36], [0, -36], [30, -36], [-44, -12], [-15, -12], [15, -12], [44, -12]].map(([cx, cy], idx) =>
+            `<circle cx="${cx}" cy="${cy}" r="${idx === 4 ? 5.8 : 4.2}" fill="${idx === 4 ? '#f59e0b' : '#ffffff'}"/>`
+          ).join('')}
+          <circle cx="0" cy="-124" r="6" fill="#f59e0b"/>
+        </g>
+      </svg>`)
+  };
+
+  // 明朗清透的白天 / 晨曦海蓝水彩动态画卷
   function initSkySea(canvas) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, stars = [], meteors = [];
+    let W = 0, H = 0, clouds = [], birds = [];
 
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-      stars = Array.from({ length: 155 }, (_, i) => ({
-        x: Math.random() * W,
-        y: Math.random() * H * 0.46,
-        r: Math.random() * 1.9 + 0.4,
-        phase: Math.random() * Math.PI * 2,
-        cross: i % 10 === 0
+      clouds = Array.from({ length: 7 }, (_, i) => ({
+        x: (i / 7) * (W + 300) - 120,
+        y: H * (0.06 + (i % 3) * 0.08),
+        s: 0.65 + (i % 4) * 0.22,
+        v: 6 + (i % 3) * 4
+      }));
+      birds = Array.from({ length: 6 }, (_, i) => ({
+        x: W * (0.14 + i * 0.14),
+        y: H * (0.14 + (i % 3) * 0.06),
+        p: i * 1.3
       }));
     }
     resize();
     window.addEventListener('resize', resize);
 
-    function drawStar(x, y, r, col) {
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4;
-        const rad = i % 2 ? r * 0.28 : r;
-        const px = x + Math.sin(a) * rad, py = y + Math.cos(a) * rad;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    function drawConstellationWhale(x, y, s, t, withConstellation = true) {
+    function drawCloud(x, y, s) {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(s, s);
-      ctx.rotate(0.05 * Math.cos(t) - 0.05);
-
-      const g = ctx.createRadialGradient(0, -10, 8, 0, -10, 155);
-      g.addColorStop(0, 'rgba(94, 234, 212, 0.34)');
-      g.addColorStop(1, 'rgba(94, 234, 212, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(-160, -160, 320, 320);
-
-      const bodyGrad = ctx.createLinearGradient(0, -68, 0, 48);
-      bodyGrad.addColorStop(0, '#a7f3d0');
-      bodyGrad.addColorStop(0.45, '#38bdf8');
-      bodyGrad.addColorStop(1, '#1e3a8a');
-
-      // 摆动尾鳍
-      ctx.save();
-      ctx.translate(-88, -2);
-      ctx.rotate(0.16 * Math.sin(t * 1.4));
-      const tail = new Path2D('M12 16 Q-22 12 -36 -24 Q-62 -21 -79 -55 Q-46 -55 -31 -37 Q-29 -65 1 -76 Q-2 -40 -21 -24 Q-13 -5 18 -7 Z');
-      ctx.fillStyle = bodyGrad; ctx.fill(tail);
-      ctx.strokeStyle = '#08254d'; ctx.lineWidth = 2.6; ctx.stroke(tail);
-      ctx.restore();
-
-      // 鲸身与腹部浅色条纹
-      const body = new Path2D('M-108 -16 C-45 6 -37 -83 60 -61 C110 -52 128 -2 101 27 C69 61 -4 47 -45 30 Q-87 15 -104 12 Z');
-      ctx.fillStyle = bodyGrad; ctx.fill(body);
-      ctx.strokeStyle = '#08254d'; ctx.lineWidth = 2.8; ctx.stroke(body);
-
-      const belly = new Path2D('M-91 9 Q-18 30 8 19 Q76 36 111 0 Q91 68 -23 35 Q-62 21 -91 9 Z');
-      ctx.fillStyle = 'rgba(224, 242, 254, 0.85)'; ctx.fill(belly);
-
-      // 胸鳍
-      ctx.save();
-      ctx.translate(10, 14);
-      ctx.rotate(0.12 * Math.cos(t * 1.6));
-      const fin = new Path2D('M-26 -8 Q-36 24 -80 44 Q-32 60 7 8 Z');
-      ctx.fillStyle = '#1d4ed8'; ctx.fill(fin);
-      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.8; ctx.stroke(fin);
-      ctx.restore();
-
-      if (withConstellation) {
-        const pts = [[-72, -1], [-42, -13], [-20, -6], [4, -35], [28, -23], [55, -42], [84, -22]];
-        ctx.strokeStyle = 'rgba(254, 249, 195, 0.72)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        pts.forEach(([px, py], i) => i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
-        ctx.stroke();
-        pts.forEach(([px, py], i) => drawStar(px, py, i % 2 ? 6.5 : 4.2, '#fef9c3'));
-      }
-
-      ctx.fillStyle = '#08254d';
-      ctx.beginPath(); ctx.arc(69, -4, 5.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(71, -6, 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 36, 0, Math.PI * 2);
+      ctx.arc(34, -10, 44, 0, Math.PI * 2);
+      ctx.arc(74, -2, 34, 0, Math.PI * 2);
+      ctx.arc(100, 10, 24, 0, Math.PI * 2);
+      ctx.arc(-28, 10, 24, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
 
-    function drawCliff(x, y, s, dir) {
+    function drawWatercolorWhale(x, y, s, t) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.scale(s * dir, s);
-      const p1 = new Path2D('M-8 0 L-10 -165 L38 -146 L82 -68 L132 -62 L162 -24 L198 0 Z');
-      ctx.fillStyle = '#071c3b'; ctx.fill(p1);
-      const p2 = new Path2D('M36 -146 L80 -68 L58 -54 L108 -14 L68 -28 L26 -84 Z');
-      ctx.fillStyle = '#113a63'; ctx.fill(p2);
-      const p3 = new Path2D('M-2 -156 L38 -146 L70 -78 L34 -90 Z');
-      ctx.fillStyle = 'rgba(125, 211, 252, 0.28)'; ctx.fill(p3);
+      ctx.scale(s, s);
+      ctx.rotate(0.035 * Math.cos(t));
+      const g = ctx.createLinearGradient(0, -50, 0, 40);
+      g.addColorStop(0, 'rgba(56, 189, 248, 0.52)');
+      g.addColorStop(1, 'rgba(14, 116, 144, 0.38)');
+      const body = new Path2D('M-105 -12 C-42 6 -34 -74 56 -54 C104 -44 122 -2 95 24 C64 54 -6 40 -44 26 Q-84 12 -102 10 Z');
+      ctx.fillStyle = g; ctx.fill(body);
+      ctx.save();
+      ctx.translate(-86, -2);
+      ctx.rotate(0.14 * Math.sin(t * 1.4));
+      const tail = new Path2D('M10 14 Q-20 10 -34 -20 Q-58 -18 -72 -46 Q-42 -46 -28 -30 Q-26 -56 2 -66 Q0 -34 -18 -20 Q-12 -4 14 -6 Z');
+      ctx.fillStyle = g; ctx.fill(tail);
+      ctx.restore();
+      // 柔和白色腹部高光
+      const belly = new Path2D('M-84 8 Q-16 26 8 16 Q72 32 104 0 Q84 56 -20 30 Z');
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)'; ctx.fill(belly);
       ctx.restore();
     }
 
     let t = 0;
     function frame() {
-      t += 0.014;
-      const hy = H * 0.43;
+      t += 0.012;
+      const hy = H * 0.36;
 
-      // 1. 极光渐变天穹
+      // 1. 清透晨曦天空渐变（天青 -> 薄荷白 -> 暖曦金）
       const sky = ctx.createLinearGradient(0, 0, 0, hy);
-      sky.addColorStop(0, '#061230');
-      sky.addColorStop(0.45, '#133b78');
-      sky.addColorStop(0.82, '#1c7c93');
-      sky.addColorStop(1, '#7ef3e1');
+      sky.addColorStop(0, '#5ec2eb');
+      sky.addColorStop(0.55, '#bdeef2');
+      sky.addColorStop(0.88, '#eefcf8');
+      sky.addColorStop(1, '#fff6db');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, hy + 2);
 
-      // 2. 丝绸极光光幕
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      for (let i = 0; i < 4; i++) {
-        const g = ctx.createLinearGradient(0, hy * 0.06, 0, hy * 0.95);
-        g.addColorStop(0, 'rgba(56,189,248,0)');
-        g.addColorStop(0.5, i % 2 ? 'rgba(94, 234, 212, 0.17)' : 'rgba(192, 132, 252, 0.14)');
-        g.addColorStop(1, 'rgba(56,189,248,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(0, hy);
-        for (let x = 0; x <= W; x += 56) {
-          ctx.lineTo(x, hy * (0.34 + 0.12 * i) + Math.sin(x * 0.004 + t + i * 1.4) * 32);
-        }
-        ctx.lineTo(W, hy);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
+      // 2. 晨曦朝阳与柔和丁达尔光芒
+      const sx = W * 0.80, sy = hy * 0.62;
+      const sg = ctx.createRadialGradient(sx, sy, 12, sx, sy, 220);
+      sg.addColorStop(0, 'rgba(255, 250, 214, 0.92)');
+      sg.addColorStop(0.35, 'rgba(254, 240, 138, 0.36)');
+      sg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(sx - 220, sy - 220, 440, 440);
+      ctx.fillStyle = '#fffbeb';
+      ctx.beginPath(); ctx.arc(sx, sy, 32, 0, Math.PI * 2); ctx.fill();
 
-      // 3. 闪烁星野与鎏金弯月
-      stars.forEach(s => {
-        const a = 0.38 + 0.62 * Math.abs(Math.sin(t * 1.3 + s.phase));
-        if (s.cross) drawStar(s.x, s.y, s.r * 3.1, `rgba(254, 249, 195, ${a})`);
-        else {
-          ctx.fillStyle = `rgba(224, 242, 254, ${a})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
+      // 3. 飘动水彩白云
+      clouds.forEach(c => {
+        c.x += c.v * 0.018;
+        if (c.x > W + 180) c.x = -180;
+        drawCloud(c.x, c.y, c.s);
       });
 
-      const mx = W * 0.83, my = hy * 0.34;
-      const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 95);
-      mg.addColorStop(0, 'rgba(254, 243, 199, 0.62)');
-      mg.addColorStop(1, 'rgba(254, 243, 199, 0)');
-      ctx.fillStyle = mg; ctx.fillRect(mx - 95, my - 95, 190, 190);
-      ctx.fillStyle = '#fef9c3';
-      ctx.beginPath(); ctx.arc(mx, my, 25, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#11346a';
-      ctx.beginPath(); ctx.arc(mx + 10, my - 7, 22, 0, Math.PI * 2); ctx.fill();
-
-      // 4. 偶发流星
-      if (Math.random() < 0.014 && meteors.length < 2) {
-        meteors.push({ x: Math.random() * W * 0.75 + W * 0.15, y: Math.random() * hy * 0.38, vx: -9.5, vy: 4, life: 1 });
-      }
-      meteors.forEach(m => {
-        m.x += m.vx; m.y += m.vy; m.life -= 0.028;
-        ctx.strokeStyle = `rgba(254, 249, 195, ${Math.max(0, m.life)})`;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 6, m.y - m.vy * 6); ctx.stroke();
-      });
-      meteors = meteors.filter(m => m.life > 0);
-
-      // 5. 远山层叠与两侧近景海湾悬崖（强景深透视）
-      ctx.fillStyle = 'rgba(13, 42, 82, 0.58)';
+      // 4. 远山青黛薄雾剪影
+      ctx.fillStyle = 'rgba(130, 212, 216, 0.55)';
       ctx.beginPath(); ctx.moveTo(0, hy);
-      for (let x = 0; x <= W; x += 44) {
-        ctx.lineTo(x, hy - 14 - Math.abs(Math.sin(x * 0.007)) * 34 - Math.abs(Math.cos(x * 0.018)) * 16);
+      for (let x = 0; x <= W; x += 48) {
+        ctx.lineTo(x, hy - 10 - Math.abs(Math.sin(x * 0.006)) * 28 - Math.abs(Math.cos(x * 0.015)) * 12);
       }
       ctx.lineTo(W, hy); ctx.closePath(); ctx.fill();
 
-      const cliffScale = Math.min(W / 1250, hy / 250);
-      drawCliff(0, hy + 2, cliffScale * 0.78, 1);
-      drawCliff(W, hy + 2, cliffScale * 0.92, -1);
+      // 飞翔白鸥
+      ctx.strokeStyle = 'rgba(20, 78, 108, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      birds.forEach(b => {
+        const bx = (b.x + t * 14) % (W + 60) - 30;
+        const flap = Math.sin(t * 3.8 + b.p) * 4;
+        ctx.beginPath();
+        ctx.moveTo(bx - 9, b.y + flap);
+        ctx.quadraticCurveTo(bx - 4, b.y - 4, bx, b.y);
+        ctx.quadraticCurveTo(bx + 4, b.y - 4, bx + 9, b.y + flap);
+        ctx.stroke();
+      });
 
-      // 6. 镜面深蓝星海 + 月光水路波光
+      // 5. 明朗清透翡翠-蔚蓝晨曦海面
       const sea = ctx.createLinearGradient(0, hy, 0, H);
-      sea.addColorStop(0, '#1782a4');
-      sea.addColorStop(0.28, '#10537d');
-      sea.addColorStop(0.74, '#09294d');
-      sea.addColorStop(1, '#05152d');
+      sea.addColorStop(0, '#85ebe5');
+      sea.addColorStop(0.26, '#48cde0');
+      sea.addColorStop(0.68, '#28a9d6');
+      sea.addColorStop(1, '#1a84bd');
       ctx.fillStyle = sea;
       ctx.fillRect(0, hy, W, H - hy);
 
-      ctx.fillStyle = 'rgba(167, 243, 208, 0.68)';
-      ctx.fillRect(0, hy - 1, W, 2.4);
+      // 柔和海平线亮光
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.fillRect(0, hy - 1, W, 2.5);
 
-      for (let i = 0; i < 75; i++) {
-        const z = ((i * 0.0135 + t * 0.025) % 1);
+      // 细腻水彩波光与朝阳倒影金光
+      for (let i = 0; i < 82; i++) {
+        const z = ((i * 0.0124 + t * 0.018) % 1);
         const y = hy + (H - hy) * (z * z);
-        const nearMoon = i % 3 === 0;
-        const x = nearMoon
-          ? mx + Math.sin(i * 4.3 + t) * W * (0.04 + z * 0.14)
-          : ((i * 197.3) % W);
-        const len = (nearMoon ? 18 : 10) + z * 54;
-        ctx.fillStyle = nearMoon
-          ? `rgba(254, 243, 199, ${0.14 + (1 - z) * 0.25})`
-          : `rgba(153, 246, 228, ${0.08 + (1 - z) * 0.18})`;
-        ctx.fillRect(x - len / 2, y, len, 1.4 + z * 1.8);
+        const isSunPath = i % 3 === 0;
+        const x = isSunPath
+          ? sx + Math.sin(i * 3.7 + t) * W * (0.03 + z * 0.13)
+          : ((i * 211.3) % W);
+        const len = (isSunPath ? 20 : 12) + z * 54;
+        ctx.fillStyle = isSunPath
+          ? `rgba(255, 250, 214, ${0.28 + (1 - z) * 0.35})`
+          : `rgba(255, 255, 255, ${0.14 + (1 - z) * 0.22})`;
+        ctx.fillRect(x - len / 2, y, len, 1.6 + z * 1.8);
       }
 
-      // 7. 母子双星鲸在天际伴游 + 星尘尾迹
-      const wx = ((t * 36) % (W + 460)) - 230;
-      const wy = hy * 0.60 + Math.sin(t * 1.5) * 15;
-      const ws = Math.min(0.88, Math.max(0.48, W / 1580));
-      for (let j = 0; j < 10; j++) {
-        const d = (t * 0.4 + j * 0.1) % 1;
-        drawStar(wx - ws * (110 + 140 * d), wy + Math.sin(j * 2.4 + t * 2) * 16, ws * 5 * (1 - d), 'rgba(254,249,195,0.75)');
-      }
-      drawConstellationWhale(wx, wy, ws, t, true);
-      drawConstellationWhale(wx - ws * 135, wy + ws * 44, ws * 0.46, t + 0.9, false);
+      // 优雅水彩蓝鲸剪影游过海面
+      const wx = ((t * 28) % (W + 440)) - 220;
+      const wy = hy + (H - hy) * 0.56 + Math.sin(t * 1.2) * 8;
+      const ws = Math.min(0.75, Math.max(0.45, W / 1650));
+      drawWatercolorWhale(wx, wy, ws, t);
 
       requestAnimationFrame(frame);
     }

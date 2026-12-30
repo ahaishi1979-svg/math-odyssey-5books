@@ -8,11 +8,11 @@
 const WhaleRun = (() => {
   const LANES = [-3, -2, -1, 0, 1, 2, 3];
   const SEAS = [
-    { id: 'b1',  name: '蓝雾海峡', sub: '必修一 · 集合/不等式/函数', palette: ['#061436', '#155293', '#38ced4', '#ffd88a', '#0f5c8c', '#062042', '#7efce8'] },
-    { id: 'b2',  name: '紫晶星渊', sub: '必修二 · 向量/复数/统计概率', palette: ['#1b0d42', '#5b308c', '#c084fc', '#ffd494', '#463788', '#0b1742', '#e9d5ff'] },
-    { id: 'xb1', name: '金辉星轨', sub: '选必一 · 空间向量/圆锥曲线', palette: ['#091d3a', '#1d5f7a', '#64dfdf', '#ffe082', '#136f82', '#072444', '#fde047'] },
-    { id: 'xb2', name: '绯樱急流', sub: '选必二 · 数列递推/导数极值', palette: ['#240e3d', '#8c3b6c', '#fb7185', '#ffd89b', '#7c4668', '#14133b', '#fbcfe8'] },
-    { id: 'xb3', name: '极光冰湾', sub: '选必三 · 计数/二项分布/正态', palette: ['#041b33', '#0e6973', '#5eead4', '#fef08a', '#0f766e', '#05223d', '#99f6e4'] }
+    { id: 'b1',  name: '晴空海峡', sub: '必修一 · 集合/不等式/函数', palette: ['#58bce8', '#a8e6f0', '#fff6dc', '#fde68a', '#35b8d4', '#167db3', '#ffffff'] },
+    { id: 'b2',  name: '晨雾紫湾', sub: '必修二 · 向量/复数/统计概率', palette: ['#6fa5e8', '#b8ccf6', '#fef3dc', '#fde68a', '#4d8fd6', '#265fa3', '#f5f3ff'] },
+    { id: 'xb1', name: '金曦星轨', sub: '选必一 · 空间向量/圆锥曲线', palette: ['#4fb3d9', '#9be2e6', '#fff5d1', '#fcd34d', '#2aa5bd', '#136c8c', '#fef9c3'] },
+    { id: 'xb2', name: '绯樱晨流', sub: '选必二 · 数列递推/导数极值', palette: ['#7aaae0', '#f3c6d8', '#fff3dc', '#fda4af', '#4a98c4', '#236694', '#fff1f2'] },
+    { id: 'xb3', name: '冰川碧湾', sub: '选必三 · 计数/二项分布/正态', palette: ['#52c4d9', '#b5f2ec', '#f0fdfa', '#99f6e4', '#26b0b8', '#0e7490', '#ffffff'] }
   ];
 
   const fmt = n => String(n).replace('-', '−');
@@ -325,7 +325,7 @@ const WhaleRun = (() => {
     setMsg(`掌舵提示：点击下方 -3 ~ 3 航道键（或按 ← → 方向键）对准满足条件的水门，按空格键破浪冲刺！`);
   }
 
-  function setMsg(txt, col = '#bae6fd') {
+  function setMsg(txt, col = '#10324f') {
     const el = document.getElementById('whale-msg');
     if (el) { el.textContent = txt; el.style.color = col; }
   }
@@ -476,7 +476,7 @@ const WhaleRun = (() => {
         state.dashing = false;
         SoundFX.error();
         flashBanner(`✕ ${fmt(lane)} 号门未共鸣 · 看绿光正确门`, '#fb7185');
-        setMsg(`🔍 领航复盘：${state.wave.explain(lane)}（点「重新掌舵本波」再冲一次！）`, '#fecdd3');
+        setMsg(`领航复盘：${state.wave.explain(lane)}（点「重新掌舵本波」再冲一次！）`, '#be123c');
         updateUI();
       }
     }
@@ -669,36 +669,47 @@ const WhaleRun = (() => {
     ctx.save();
     ctx.translate(sx, sy);
     ctx.scale(shipScale, shipScale);
-    ctx.rotate(state.turnTilt * 0.18 + Math.sin(t * 3.2) * 0.025);
-    // 船体后视立体木壳
-    ctx.fillStyle = '#9a3412';
-    ctx.strokeStyle = '#fde047';
-    ctx.lineWidth = 3;
+    ctx.rotate(state.turnTilt * 0.16 + Math.sin(t * 3.0) * 0.022);
+    // 柔和海面投影
+    ctx.fillStyle = 'rgba(10, 56, 88, 0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 26, 44, 12, 0, 0, Math.PI * 2); ctx.fill();
+    // 船尾甲板与温润红木船体（无粗黑线）
+    const hullG = ctx.createLinearGradient(0, -40, 0, 34);
+    hullG.addColorStop(0, '#d97b43'); hullG.addColorStop(1, '#7c3419');
+    ctx.fillStyle = hullG;
     ctx.beginPath();
-    ctx.moveTo(0, -48);
-    ctx.quadraticCurveTo(36, -24, 38, 12);
+    ctx.moveTo(0, -44);
+    ctx.quadraticCurveTo(35, -20, 38, 12);
     ctx.lineTo(28, 28);
     ctx.quadraticCurveTo(0, 38, -28, 28);
     ctx.lineTo(-38, 12);
-    ctx.quadraticCurveTo(-36, -24, 0, -48);
+    ctx.quadraticCurveTo(-35, -20, 0, -44);
     ctx.closePath();
     ctx.fill();
-    ctx.stroke();
-    // 鼓满海风的主帆
-    ctx.fillStyle = '#fffbeb';
-    ctx.strokeStyle = '#0f2540';
-    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.4; ctx.stroke();
+    // 桅杆与小三角旗
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, -96); ctx.stroke();
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath(); ctx.moveTo(0, -94); ctx.lineTo(-26, -88); ctx.lineTo(0, -80); ctx.closePath(); ctx.fill();
+    // 双层晨光鼓风象牙白帆
+    const sailG = ctx.createLinearGradient(-30, -82, 30, -8);
+    sailG.addColorStop(0, '#ffffff'); sailG.addColorStop(1, '#fef3c7');
+    ctx.fillStyle = sailG;
     ctx.beginPath();
     ctx.moveTo(0, -82);
-    ctx.quadraticCurveTo(-20, -48, -44, -8);
-    ctx.quadraticCurveTo(0, -18, 44, -8);
-    ctx.quadraticCurveTo(20, -48, 0, -82);
+    ctx.quadraticCurveTo(-22, -48, -46, -8);
+    ctx.quadraticCurveTo(0, -18, 46, -8);
+    ctx.quadraticCurveTo(22, -48, 0, -82);
     ctx.closePath();
     ctx.fill();
-    ctx.stroke();
-    // 帆心金色罗盘星徽
+    // 帆心海青纹饰与暖金星标
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(0, -68); ctx.quadraticCurveTo(-14, -42, -30, -15); ctx.quadraticCurveTo(0, -22, 30, -15); ctx.quadraticCurveTo(14, -42, 0, -68);
+    ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#f59e0b';
-    ctx.beginPath(); ctx.arc(0, -36, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -37, 7.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
     // 6. 爆炸星尘粒子与中央状态横幅
@@ -756,7 +767,7 @@ const WhaleRun = (() => {
     if (!state || !state.wave) return;
     state.revealHint = !state.revealHint;
     SoundFX.click();
-    setMsg(`💡 声呐线索：${state.wave.tip}`, '#fde68a');
+    setMsg(`声呐线索：${state.wave.tip}`, '#b45309');
     updateUI();
   }
 
